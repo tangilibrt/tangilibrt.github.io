@@ -6,7 +6,7 @@ Each project is a blueprint folder that opens onto a drawing sheet and its speci
 🔗 **[tangilibrt.github.io](https://tangilibrt.github.io)**
 
 
-![Portfolio preview](img/apercu.png)
+![Portfolio preview](img/portfolio_preview.png)
 
 ---
 
