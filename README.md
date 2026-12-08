@@ -1,13 +1,12 @@
-# Design Office · Tanguy Libert
+# Tanguy Libert
 
-**My portfolio as a machine learning engineering student, laid out like a set of technical drawings.**
+**My portfolio as a Computer Science and machine learning engineering student, laid out like a set of technical drawings.**
 Each project is a blueprint folder that opens onto a drawing sheet and its specification sheet.
 
 🔗 **[tangilibrt.github.io](https://tangilibrt.github.io)**
 
-<!-- TODO: add a screenshot in img/ and uncomment
+
 ![Portfolio preview](img/apercu.png)
--->
 
 ---
 
