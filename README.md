@@ -1,54 +1,78 @@
-# Portfolio de Tanguy Libert (site statique)
+# Design Office · Tanguy Libert
 
-HTML, CSS et JS vanilla, sans framework ni build. Thème « bureau d'études » : des dossiers blueprint qui s'ouvrent sur une planche (démo) et une fiche de spécifications (bloc-notes). La démo MNIST tourne entièrement dans le navigateur avec onnxruntime-web.
+**My portfolio as a machine learning engineering student, laid out like a set of technical drawings.**
+Each project is a blueprint folder that opens onto a drawing sheet and its specification sheet.
 
-## Arborescence
+🔗 **[tangilibrt.github.io](https://tangilibrt.github.io)**
 
-```
-index.html
-css/bureau.css
-js/bureau.js
-js/pretraitement.js
-js/mnist.js
-modele/cnngap_mnist.onnx
-modele/cnngap_mnist.json
-tests/index.html
-tests/tests.js
-tests/cas_test.json
-.nojekyll
-README.md
-```
+<!-- TODO: add a screenshot in img/ and uncomment
+![Portfolio preview](img/apercu.png)
+-->
 
-## Déploiement sur GitHub Pages
+---
 
-1. Créer un dépôt public nommé `<pseudo>.github.io` (ici `tangilibrt.github.io`).
-2. Copier dans ce dépôt tous les fichiers de l'arborescence ci-dessus.
-3. Ajouter le modèle exporté dans `modele/` (`cnngap_mnist.onnx` et `cnngap_mnist.json`).
-4. `git add . && git commit -m "Site" && git push origin main`.
-5. Sur GitHub : Settings > Pages > Source : "Deploy from a branch", branche `main`, dossier `/ (root)`. Le site est servi sur `https://<pseudo>.github.io/`.
+## My projects
 
-## Lancement local
+| Folder | Project | Status |
+|---|---|---|
+| **PRJ-01** | [Handwritten digit recognition](https://tangilibrt.github.io/#prj-01): draw a digit, a CNN recognizes it live | ✅ Live |
+| **PRJ-02** | [Autonomous landing with reinforcement learning](https://tangilibrt.github.io/#prj-02): preliminary design | 🛠️ In progress |
+| **PRJ-03** | Reserved | ⏳ Coming soon |
+
+## PRJ-01 at a glance
+
+I wanted a demo that runs **entirely in the browser**: no server, no data sent anywhere.
 
 ```
+280×280 drawing → bounding box → square → 20×20 → 28×28 → center of mass → normalization → CNN_GAP → softmax
+```
+
+- **Model**: I trained a CNN in PyTorch with 3 convolutions (32 / 64 / 256), BatchNorm and global average pooling: 169,450 parameters, 99.2% validation accuracy on MNIST.
+- **Deployment**: I exported it to ONNX and run it with [onnxruntime-web](https://onnxruntime.ai/docs/tutorials/web/).
+- **Preprocessing**: I rewrote it in JavaScript and checked against test cases that it matches my Python version to within 10⁻⁴.
+
+## Stack
+
+I wrote everything in **vanilla** HTML, CSS and JavaScript: no framework, no build step. The site is hosted on GitHub Pages.
+
+---
+
+## Run locally
+
+```bash
 python -m http.server 8000
 ```
 
-Puis ouvrir http://localhost:8000/ (l'ouverture directe en `file://` ne permet pas de charger le modèle).
+Then open [localhost:8000](http://localhost:8000).
+A server is required: when opened directly from `file://`, the browser refuses to load the model.
 
-## Tests
+**Tests**: [localhost:8000/tests/](http://localhost:8000/tests/) compares the JavaScript preprocessing and predictions with the Python results. Every case should pass.
 
-Ouvrir http://localhost:8000/tests/index.html pour exécuter les tests du prétraitement et du modèle.
+## Structure
 
-## Notes
+```
+├── index.html              the desk, the folders and their content
+├── css/bureau.css          all styles (blueprint paper, notepad, folders, animations)
+├── js/
+│   ├── bureau.js           folder opening, crosshair, title blocks
+│   ├── pretraitement.js    MNIST preprocessing, ported from Python
+│   └── mnist.js            drawing, inference, display
+├── modele/
+│   ├── cnngap_mnist.onnx   the exported model
+│   └── cnngap_mnist.json   its spec: input, output, normalization, score
+└── tests/                  Python ⇄ JavaScript verification page
+```
 
-- Les coordonnées de contact (GitHub, LinkedIn, mail) et le bloc caractéristiques sont des placeholders marqués `À PERSONNALISER` dans `index.html`.
-- Choix par défaut : date des cartouches = date du jour du visiteur, révision "A", pas de page de mentions légales ni de mode sombre/clair.
-- Le dossier de ce site contient uniquement la vitrine ; `pretraitement.js`, `mnist.js`, `tests/` et `modele/` sont fournis séparément.
+## Add a project
 
-## Ajouter un projet
+1. In `index.html`, duplicate a `.dossier` button and change `data-ouvre="prj-0X"`, the number and the label.
+2. Duplicate an `<article class="contenu-projet" data-projet="prj-0X">` block inside `#vue-dossier`, with its drawing sheet (blue) and its spec sheet (notepad).
+3. The link `https://tangilibrt.github.io/#prj-0X` opens the folder directly.
 
-1. Dans `index.html`, copier un bouton `.dossier` (section « Les dossiers ») et changer `data-ouvre="prj-0X"`, le numéro et l'étiquette.
-2. Copier un bloc `<article class="contenu-projet" data-projet="prj-0X">` dans `#vue-dossier`, avec sa planche (feuille bleue) et sa fiche (bloc-notes).
-3. Le lien direct `https://<pseudo>.github.io/#prj-0X` ouvre le dossier.
+## Deployment
 
-Les textes à adapter sont signalés par des commentaires `À PERSONNALISER` dans `index.html`.
+Repository `tangilibrt.github.io`, then **Settings → Pages → Deploy from a branch**, branch `main`, folder `/ (root)`. Every `git push` updates the site within a minute or two.
+
+---
+
+<sub>Fonts: Big Shoulders Stencil, IBM Plex Mono and Architects Daughter (Google Fonts).</sub>
