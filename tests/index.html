@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests · prétraitement et modèle MNIST</title>
+<style>
+  body { background: #1d3f73; color: #dbe8ff; font: 14px/1.5 "IBM Plex Mono", Consolas, monospace; margin: 2rem; }
+  h1 { font-size: 1.2rem; text-transform: uppercase; letter-spacing: .08em; }
+  table { border-collapse: collapse; margin-top: 1rem; }
+  th, td { border: 1px solid #dbe8ff; padding: .3rem .7rem; text-align: left; }
+  td.nombre { text-align: right; }
+  .ok { color: #9dffb0; }
+  .echec { color: #1d3f73; background: #ffb4a8; font-weight: bold; }
+  #bilan { margin-top: 1rem; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Tests : JS contre Python (seuil 1e-4)</h1>
+<p id="bilan" data-etat="chargement">Tests en cours…</p>
+<table>
+  <thead>
+    <tr><th>Cas</th><th>Écart max preparer</th><th>Écart max probas</th><th>Résultat</th><th>Détail</th></tr>
+  </thead>
+  <tbody id="cas"></tbody>
+</table>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.min.js"></script>
+<script src="../js/pretraitement.js"></script>
+<script src="../js/mnist.js"></script>
+<script src="tests.js"></script>
+</body>
+</html>

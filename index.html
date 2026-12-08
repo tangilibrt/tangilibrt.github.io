@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanguy Libert · Bureau d'études</title>
+<meta name="description" content="Portfolio de Tanguy Libert, technical AI product owner, ML enjoyer et co-fondateur de TrueFalse. Démo de reconnaissance de chiffres qui tourne dans le navigateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Big+Shoulders+Stencil+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bureau.css">
+</head>
+<body>
+
+<div id="reticule" aria-hidden="true"><i class="rx"></i><i class="ry"></i><span class="coord">X 0000 · Y 0000</span></div>
+
+<!-- ======================================================= LE BUREAU -->
+<main id="bureau">
+
+  <!-- Cartouche-titre, tracé à l'ouverture de la page -->
+  <header class="titre-bloc">
+    <svg class="titre-trace" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="2" y="2" width="596" height="166"/>
+      <rect x="10" y="10" width="580" height="150"/>
+    </svg>
+    <p class="surtitre">BUREAU D'ÉTUDES · PORTFOLIO</p>
+    <h1>TANGUY LIBERT</h1>
+    <p class="sous-titre" data-frappe="Technical AI product owner &amp; ML enjoyer">Technical AI product owner &amp; ML enjoyer</p>
+    <div class="titre-cases">
+      <span><small>Dessiné</small>T. LIBERT</span>
+      <span><small>Révision</small>B</span>
+      <span><small>Date</small><b id="date-jour"></b></span>
+    </div>
+  </header>
+
+  <div class="table">
+
+    <!-- Fiche d'identité : bloc-notes blanc -->
+    <article class="bloc-notes fiche-identite" aria-labelledby="t-identite">
+      <span class="scotch" aria-hidden="true"></span>
+      <h2 id="t-identite">Fiche d'identité</h2>
+      <div class="identite-haut">
+        <!-- À PERSONNALISER : remplacer le cadre par <img src="img/photo.jpg" alt="Tanguy Libert"> -->
+        <div class="photo" aria-hidden="true"><span>PHOTO</span></div>
+        <dl class="champs">
+          <dt>Nom</dt><dd>Tanguy Libert</dd>
+          <dt>Statut</dt><dd>Élève ingénieur, apprenti</dd>
+        </dl>
+      </div>
+      <!-- À PERSONNALISER : formation, poste, recherche, intérêts -->
+      <dl class="champs">
+        <dt>Formation</dt><dd>EFREI Paris, cycle ingénieur, diplôme 2027</dd>
+        <dt>Poste</dt><dd>Technical AI Product Owner, Data Lab (aéronautique)</dd>
+        <dt>Start-up</dt><dd>Co-fondateur de TrueFalse</dd>
+        <dt>Je cherche</dt><dd>Stage de fin d'études en machine learning, mars 2027</dd>
+        <dt>Intérêts</dt><dd>Aviation, simulation de vol, cartographie, snowboard</dd>
+      </dl>
+      <h3>Contact</h3>
+      <ul class="contacts">
+        <li><span>GitHub</span><a href="https://github.com/tangilibrt" rel="noopener">github.com/tangilibrt</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/tanguy-libert-157653221/" rel="noopener">linkedin.com/in/tanguy-libert-157653221</a></li>
+        <li><span>Mail</span><a href="mailto:tangilibrt@gmail.com">tangilibrt@gmail.com</a></li>
+      </ul>
+      <p class="annotation">toutes les démos tournent dans votre navigateur</p>
+    </article>
+
+    <!-- Les dossiers -->
+    <section class="dossiers" aria-labelledby="t-dossiers">
+      <h2 id="t-dossiers" class="legende-table">DOSSIERS EN COURS · 3</h2>
+
+      <button class="dossier" type="button" data-ouvre="prj-01" style="--r:-3deg;--d:0">
+        <span class="dos" aria-hidden="true"><span class="onglet">PRJ-01</span></span>
+        <span class="feuilles-apercu" aria-hidden="true"><i class="fa-bleue"></i><i class="fa-blanche"></i></span>
+        <span class="couverture">
+          <span class="etiquette">
+            <small>DOSSIER N° PRJ-01</small>
+            <strong>Reconnaissance de chiffres manuscrits</strong>
+            <small>Deep learning · PyTorch · ONNX</small>
+          </span>
+          <span class="pied-dossier"><span class="contenu-dossier" aria-hidden="true">2 planches · démo</span><span class="tampon-dossier tampon-ok">EN LIGNE</span></span>
+        </span>
+      </button>
+
+      <button class="dossier" type="button" data-ouvre="prj-02" style="--r:2.5deg;--d:1">
+        <span class="dos" aria-hidden="true"><span class="onglet">PRJ-02</span></span>
+        <span class="feuilles-apercu" aria-hidden="true"><i class="fa-bleue"></i><i class="fa-blanche"></i></span>
+        <span class="couverture">
+          <span class="etiquette">
+            <small>DOSSIER N° PRJ-02</small>
+            <strong>Atterrissage automatique</strong>
+            <small>Apprentissage par renforcement</small>
+          </span>
+          <span class="pied-dossier"><span class="contenu-dossier" aria-hidden="true">avant-projet</span><span class="tampon-dossier tampon-etude">EN ÉTUDE</span></span>
+        </span>
+      </button>
+
+      <button class="dossier dossier-scelle" type="button" data-scelle style="--r:-1.5deg;--d:2" aria-label="Dossier PRJ-03, pas encore ouvert">
+        <span class="dos" aria-hidden="true"><span class="onglet">PRJ-03</span></span>
+        <span class="couverture">
+          <span class="etiquette">
+            <small>DOSSIER N° PRJ-03</small>
+            <strong>Réservé</strong>
+            <small>Prochain projet</small>
+          </span>
+          <span class="bande-scellee" aria-hidden="true">À VENIR · À VENIR · À VENIR · À VENIR</span>
+        </span>
+      </button>
+
+      <p class="annotation fleche-annotation" aria-hidden="true">
+        <svg viewBox="0 0 120 60"><path d="M110 10 C 80 50, 40 50, 12 30 M12 30 l14 -2 M12 30 l6 12"/></svg>
+        ouvrez un dossier
+      </p>
+    </section>
+  </div>
+</main>
+
+<!-- ======================================================= DOSSIER OUVERT -->
+<div id="vue-dossier" hidden>
+  <div class="barre-dossier">
+    <span class="onglet-ouvert" id="titre-ouvert">PRJ-01</span>
+    <button type="button" class="tampon" id="refermer">Refermer le dossier ✕</button>
+  </div>
+
+  <div class="dossier-ouvert">
+    <span class="rabat" aria-hidden="true"></span>
+
+    <!-- ===================== PRJ-01 ===================== -->
+    <article class="contenu-projet" data-projet="prj-01" aria-labelledby="t-prj-01" hidden>
+
+      <!-- Feuille 1 : la planche de démo (papier bleu) -->
+      <section class="feuille planche" style="--i:0">
+        <header class="entete-planche">
+          <p class="surtitre">PL-01 · DÉMONSTRATION</p>
+          <h2 id="t-prj-01">Reconnaissance de chiffres manuscrits</h2>
+        </header>
+
+        <div class="grille-demo">
+          <figure class="vue vue-a">
+            <figcaption class="legende">VUE A · dessinez un chiffre</figcaption>
+            <div class="cote-cadre">
+              <div class="cote cote-h"><i>◀</i><b></b><span>280 px</span><b></b><i>▶</i></div>
+              <div class="cote-lateral">
+                <div class="cote cote-v"><i>▲</i><b></b><span>280 px</span><b></b><i>▼</i></div>
+                <canvas id="dessin" width="280" height="280" aria-label="Zone de dessin : tracez un chiffre"></canvas>
+              </div>
+            </div>
+            <button id="effacer" type="button" class="tampon">Effacer</button>
+          </figure>
+
+          <div class="vue vue-res">
+            <p class="legende">RÉSULTAT · inférence</p>
+            <div class="prediction">
+              <output id="chiffre" for="dessin">–</output>
+              <div class="confiance-bloc">
+                <span class="etiquette-mini">Confiance</span>
+                <span id="confiance"></span>
+                <span class="etiquette-mini">Seuil de rejet 60 % → « ? »</span>
+              </div>
+              <figure class="vue-b">
+                <figcaption class="legende">DÉTAIL B · 5:1</figcaption>
+                <canvas id="apercu" width="28" height="28" aria-label="Image 28 par 28 envoyée au modèle"></canvas>
+              </figure>
+            </div>
+            <div id="barres" class="barres" role="group" aria-label="Probabilités par classe">
+              <div class="graduation" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 %</span></div>
+              <div class="barre"><span class="barre-label">0</span><div class="barre-piste"><div class="barre-remplissage" data-classe="0"></div></div><span class="barre-valeur" data-classe="0"></span></div>
+              <div class="barre"><span class="barre-label">1</span><div class="barre-piste"><div class="barre-remplissage" data-classe="1"></div></div><span class="barre-valeur" data-classe="1"></span></div>
+              <div class="barre"><span class="barre-label">2</span><div class="barre-piste"><div class="barre-remplissage" data-classe="2"></div></div><span class="barre-valeur" data-classe="2"></span></div>
+              <div class="barre"><span class="barre-label">3</span><div class="barre-piste"><div class="barre-remplissage" data-classe="3"></div></div><span class="barre-valeur" data-classe="3"></span></div>
+              <div class="barre"><span class="barre-label">4</span><div class="barre-piste"><div class="barre-remplissage" data-classe="4"></div></div><span class="barre-valeur" data-classe="4"></span></div>
+              <div class="barre"><span class="barre-label">5</span><div class="barre-piste"><div class="barre-remplissage" data-classe="5"></div></div><span class="barre-valeur" data-classe="5"></span></div>
+              <div class="barre"><span class="barre-label">6</span><div class="barre-piste"><div class="barre-remplissage" data-classe="6"></div></div><span class="barre-valeur" data-classe="6"></span></div>
+              <div class="barre"><span class="barre-label">7</span><div class="barre-piste"><div class="barre-remplissage" data-classe="7"></div></div><span class="barre-valeur" data-classe="7"></span></div>
+              <div class="barre"><span class="barre-label">8</span><div class="barre-piste"><div class="barre-remplissage" data-classe="8"></div></div><span class="barre-valeur" data-classe="8"></span></div>
+              <div class="barre"><span class="barre-label">9</span><div class="barre-piste"><div class="barre-remplissage" data-classe="9"></div></div><span class="barre-valeur" data-classe="9"></span></div>
+            </div>
+            <p id="etat" data-etat="chargement" role="status">Modèle en chargement…</p>
+          </div>
+
+          <figure class="vue vue-c">
+            <figcaption class="legende">COUPE C-C · du dessin à la prédiction</figcaption>
+            <ol class="chaine">
+              <li>Dessin 280²</li><li>Boîte englobante</li><li>Carré</li><li>20 × 20</li><li>28 × 28</li>
+              <li>Centre de masse</li><li>Normalisation</li><li class="modele">CNN_GAP</li><li>Softmax</li>
+            </ol>
+          </figure>
+        </div>
+        <div class="cartouche" data-titre="Chiffres manuscrits" data-num="PL-01" data-echelle="5:1" data-folio="1/2"></div>
+      </section>
+
+      <!-- Feuille 2 : la fiche de spécifications (bloc-notes) -->
+      <section class="feuille bloc-notes fiche-spec" style="--i:1" aria-label="Fiche de spécifications">
+        <span class="scotch" aria-hidden="true"></span>
+        <p class="ref-fiche">FICHE DE SPÉCIFICATIONS · PRJ-01</p>
+        <h3>Objectif</h3>
+        <p>Reconnaître un chiffre dessiné à la main, en direct, sans aucun serveur : le modèle tourne dans le navigateur.</p>
+        <h3>Caractéristiques</h3>
+        <dl class="champs">
+          <dt>Données</dt><dd>MNIST : 55 000 train · 5 000 validation · 10 000 test</dd>
+          <dt>Modèle</dt><dd>CNN_GAP : 3 conv (32 / 64 / 256), BatchNorm, global average pooling</dd>
+          <dt>Paramètres</dt><dd>169 450</dd>
+          <dt>Entraînement</dt><dd>AdamW (lr 1e-3, wd 0,01), cosinus 30 epochs, early stopping</dd>
+          <dt>Régularisation</dt><dd>augmentation (±10°, ±10 %), dropout 0,25</dd>
+          <dt>Val. accuracy</dt><dd><span id="val-accuracy">…</span></dd>
+        </dl>
+        <h3>Démarche</h3>
+        <ol class="etapes">
+          <li>MLP de référence, puis CNN : 97,5 % → 99,0 %</li>
+          <li>Ablation, une technique à la fois : augmentation, dropout, weight decay, BatchNorm, scheduler</li>
+          <li>Global average pooling : 4,5 fois moins de paramètres, robuste aux décalages</li>
+          <li>Prétraitement « à la MNIST » du dessin, export ONNX</li>
+          <li>Prétraitement réécrit en JavaScript, parité Python / JS vérifiée à 10⁻⁴</li>
+        </ol>
+        <h3>Outils</h3>
+        <p class="puces"><span>PyTorch</span><span>NumPy</span><span>ONNX</span><span>onnxruntime-web</span><span>JavaScript</span></p>
+        <!-- À PERSONNALISER : lien vers le dépôt du projet -->
+        <p class="annotation">code source : <a href="https://github.com/tangilibrt" rel="noopener">github.com/tangilibrt</a></p>
+      </section>
+    </article>
+
+    <!-- ===================== PRJ-02 ===================== -->
+    <article class="contenu-projet" data-projet="prj-02" aria-labelledby="t-prj-02" hidden>
+      <section class="feuille planche" style="--i:0">
+        <header class="entete-planche">
+          <p class="surtitre">PL-02 · AVANT-PROJET</p>
+          <h2 id="t-prj-02">Atterrissage automatique par renforcement</h2>
+        </header>
+        <svg class="croquis" viewBox="0 0 800 340" role="img" aria-label="Croquis : piste, plan de descente à 3 degrés, avion">
+          <g class="trace-croquis" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="20" y1="290" x2="780" y2="290" stroke-dasharray="7 6"/>
+            <rect x="470" y="290" width="290" height="14" stroke-dasharray="7 6"/>
+            <line x1="40" y1="148" x2="560" y2="290" stroke-dasharray="3 7"/>
+          </g>
+          <g class="avion-croquis" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round">
+            <g transform="translate(250 190) rotate(15)">
+              <path d="M0 0 L70 0 Q96 0 96 8 Q96 16 70 16 L0 16 Q-14 16 -14 8 Q-14 0 0 0Z"/>
+              <path d="M24 0 L8 -34 L36 -34 L52 0"/>
+              <path d="M-4 0 L-14 -20 L0 -20 L8 0"/>
+            </g>
+          </g>
+          <path d="M470 290 A 90 90 0 0 0 470 272" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text x="445" y="266" fill="currentColor" font-size="16">3°</text>
+          <g stroke="currentColor" stroke-width="1.5" fill="currentColor">
+            <line x1="470" y1="324" x2="760" y2="324"/>
+            <path d="M470 324 l9 -4 v8z M760 324 l-9 -4 v8z" stroke="none"/>
+          </g>
+          <text x="615" y="318" text-anchor="middle" fill="currentColor" font-size="14">PISTE</text>
+          <text x="40" y="136" fill="currentColor" font-size="14">PLAN DE DESCENTE 3°</text>
+          <text x="236" y="150" fill="currentColor" font-size="13">AGENT</text>
+        </svg>
+        <p class="nota">NOTA : croquis de principe, hors échelle.</p>
+        <div class="cartouche" data-titre="Atterrissage RL" data-num="PL-02" data-echelle="N/A" data-folio="1/2"></div>
+      </section>
+
+      <section class="feuille bloc-notes fiche-spec" style="--i:1" aria-label="Fiche de spécifications">
+        <span class="scotch" aria-hidden="true"></span>
+        <p class="ref-fiche">FICHE DE SPÉCIFICATIONS · PRJ-02</p>
+        <h3>Objectif</h3>
+        <p>Entraîner un agent qui pose un avion seul : suivre le plan de descente à 3° et toucher la piste en douceur.</p>
+        <h3>Pistes envisagées</h3>
+        <dl class="champs">
+          <dt>Environnement</dt><dd>simulateur de vol piloté depuis Python</dd>
+          <dt>Observation</dt><dd>altitude, vitesses, assiette, écart au plan de descente</dd>
+          <dt>Actions</dt><dd>profondeur, ailerons, gaz</dd>
+          <dt>Récompense</dt><dd>suivre le plan, toucher doux, rester dans l'axe</dd>
+          <dt>Algorithmes</dt><dd>PPO, SAC</dd>
+        </dl>
+        <h3>État</h3>
+        <p>Avant-projet. Le dossier sera complété au fil de l'étude.</p>
+        <p class="annotation">prochaine étape : les bases du RL</p>
+      </section>
+    </article>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.min.js"></script>
+<script src="js/pretraitement.js"></script>
+<script src="js/mnist.js"></script>
+<script src="js/bureau.js"></script>
+</body>
+</html>
