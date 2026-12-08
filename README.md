@@ -34,6 +34,8 @@ I wanted a demo that runs **entirely in the browser**: no server, no data sent a
 
 I wrote everything in **vanilla** HTML, CSS and JavaScript: no framework, no build step. The site is hosted on GitHub Pages.
 
+![Digit Detector Preview](img/digit_preview.png)
+
 ---
 
 ## Run locally
