@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests · parité IRM JS contre Python</title>
+<style>
+  body { background: #1d3f73; color: #dbe8ff; font: 14px/1.5 "IBM Plex Mono", Consolas, monospace; margin: 2rem; }
+  h1 { font-size: 1.2rem; text-transform: uppercase; letter-spacing: .08em; }
+  table { border-collapse: collapse; margin-top: 1rem; }
+  th, td { border: 1px solid #dbe8ff; padding: .3rem .7rem; text-align: left; }
+  td.nombre { text-align: right; }
+  .ok { color: #9dffb0; }
+  .echec { color: #1d3f73; background: #ffb4a8; font-weight: bold; }
+  #bilan { margin-top: 1rem; font-weight: bold; }
+  #progres { margin-top: .5rem; }
+</style>
+</head>
+<body>
+<h1>Tests : parité IRM, JS contre Python</h1>
+<p id="bilan" data-etat="chargement">Tests en cours…</p>
+<p id="progres"></p>
+<table>
+  <thead>
+    <tr>
+      <th>Image</th><th>Type</th><th>Tenseur (écart moyen)</th><th>Classe</th>
+      <th>Probas (écart max)</th><th>CAM (Pearson)</th><th>Gris 224 (écart moyen)</th><th>Résultat</th><th>Détail</th>
+    </tr>
+  </thead>
+  <tbody id="cas"></tbody>
+</table>
+<script src="../js/i18n.js"></script>
+<script src="../js/pretraitement_irm.js"></script>
+<script src="../js/irm.js"></script>
+<script src="irm_tests.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+[
+ {
+  "fichier": "irm_01.png",
+  "vraie_classe": "glioma",
+  "prediction": "notumor",
+  "probabilites": [
+   0.002497,
+   3.6e-05,
+   0.99703,
+   0.000436
+  ],
+  "confiance": 0.99703,
+  "cas_echec": true,
+  "hash": "39e81d2dae5e76f96aa515cc82e13ef1"
+ },
+ {
+  "fichier": "irm_02.png",
+  "vraie_classe": "glioma",
+  "prediction": "glioma",
+  "probabilites": [
+   0.737592,
+   0.261716,
+   0.000232,
+   0.000459
+  ],
+  "confiance": 0.737592,
+  "cas_echec": false,
+  "hash": "1090eca54e69eb559a6897a0aa2bd3fb"
+ },
+ {
+  "fichier": "irm_03.png",
+  "vraie_classe": "glioma",
+  "prediction": "glioma",
+  "probabilites": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "confiance": 1.0,
+  "cas_echec": false,
+  "hash": "f3295128f6128b8e148da45b20af2827"
+ },
+ {
+  "fichier": "irm_04.png",
+  "vraie_classe": "glioma",
+  "prediction": "glioma",
+  "probabilites": [
+   0.993254,
+   0.006585,
+   0.000133,
+   2.8e-05
+  ],
+  "confiance": 0.993254,
+  "cas_echec": false,
+  "hash": "f6a99b76e17585e310a2a4ac1c5e7958"
+ },
+ {
+  "fichier": "irm_05.png",
+  "vraie_classe": "meningioma",
+  "prediction": "notumor",
+  "probabilites": [
+   0.000627,
+   3e-05,
+   0.998582,
+   0.000762
+  ],
+  "confiance": 0.998582,
+  "cas_echec": true,
+  "hash": "b3ceadb20cb7e53195ba39e9e7c5c1f4"
+ },
+ {
+  "fichier": "irm_06.png",
+  "vraie_classe": "meningioma",
+  "prediction": "meningioma",
+  "probabilites": [
+   0.003599,
+   0.996139,
+   6.3e-05,
+   0.000198
+  ],
+  "confiance": 0.996139,
+  "cas_echec": false,
+  "hash": "c8263aff9a16e57d60e723e50be34001"
+ },
+ {
+  "fichier": "irm_07.png",
+  "vraie_classe": "notumor",
+  "prediction": "notumor",
+  "probabilites": [
+   0.003077,
+   1e-06,
+   0.996918,
+   3e-06
+  ],
+  "confiance": 0.996918,
+  "cas_echec": false,
+  "hash": "8f132d6b40b4e84a456f6407107a65a0"
+ },
+ {
+  "fichier": "irm_08.png",
+  "vraie_classe": "glioma",
+  "prediction": "notumor",
+  "probabilites": [
+   0.0,
+   1e-06,
+   0.999999,
+   0.0
+  ],
+  "confiance": 0.999999,
+  "cas_echec": true,
+  "hash": "7aec05f6498b98fca1451348adec402c"
+ },
+ {
+  "fichier": "irm_09.png",
+  "vraie_classe": "meningioma",
+  "prediction": "meningioma",
+  "probabilites": [
+   0.003118,
+   0.996185,
+   2.9e-05,
+   0.000669
+  ],
+  "confiance": 0.996185,
+  "cas_echec": false,
+  "hash": "758a10c01dec3e84cb258c5f2ad5d777"
+ },
+ {
+  "fichier": "irm_10.png",
+  "vraie_classe": "pituitary",
+  "prediction": "pituitary",
+  "probabilites": [
+   0.0,
+   2.3e-05,
+   0.0,
+   0.999977
+  ],
+  "confiance": 0.999977,
+  "cas_echec": false,
+  "hash": "449b792d2bbd815ea9ad0107994ff02a"
+ },
+ {
+  "fichier": "irm_11.png",
+  "vraie_classe": "pituitary",
+  "prediction": "pituitary",
+  "probabilites": [
+   0.002513,
+   1e-05,
+   3e-06,
+   0.997474
+  ],
+  "confiance": 0.997474,
+  "cas_echec": false,
+  "hash": "b2cdd6ff0f4b5903e0e2369afa2af7db"
+ },
+ {
+  "fichier": "irm_12.png",
+  "vraie_classe": "notumor",
+  "prediction": "notumor",
+  "probabilites": [
+   4e-06,
+   1.3e-05,
+   0.999982,
+   0.0
+  ],
+  "confiance": 0.999982,
+  "cas_echec": false,
+  "hash": "6a31b328e5ee2e766abd5759ac82d208"
+ }
+]

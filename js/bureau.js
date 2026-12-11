@@ -54,14 +54,87 @@
   function cell(label, val, cls) {
     return '<div' + (cls ? ' class="' + cls + '"' : '') + '><small>' + label + '</small>' + val + '</div>';
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.cartouche'), function (c) {
-    var ds = c.dataset;
-    c.innerHTML =
-      cell('Titre', ds.titre || '', 'c-titre') +
-      cell('N°', ds.num || '') +
-      cell('Échelle', ds.echelle || '1:1') +
-      cell('Dessiné', 'T. LIBERT') +
-      cell('Folio', ds.folio || '1/1');
+  /* Construits une fois la traduction appliquée (I18N.pret : data-titre est déjà dans la bonne langue),
+     puis reconstruits à chaque changement de langue. */
+  function construireCartouches() {
+    Array.prototype.forEach.call(document.querySelectorAll('.cartouche'), function (c) {
+      var ds = c.dataset;
+      c.innerHTML =
+        cell(I18N.t('js_bureau_cartouche_titre'), ds.titre || '', 'c-titre') +
+        cell(I18N.t('js_bureau_cartouche_num'), ds.num || '') +
+        cell(I18N.t('js_bureau_cartouche_echelle'), ds.echelle || '1:1') +
+        cell(I18N.t('js_bureau_cartouche_dessine'), 'T. LIBERT') +
+        cell(I18N.t('js_bureau_cartouche_folio'), ds.folio || '1/1');
+    });
+  }
+  I18N.pret.then(construireCartouches);
+  document.addEventListener('langue-changee', construireCartouches);
+
+  /* ---------- Classeurs à intercalaires (PRJ-03) ----------
+     Onglets ARIA (tablist), lien profond #projet/intercalaire. Un changement d'onglet remplace
+     l'entrée d'historique (replaceState) : le bouton Précédent referme donc le dossier, comme PRJ-01.
+     Chaque activation émet l'évènement 'intercalaire:actif' ({ projet, id }) que d'autres modules écoutent. */
+  var classeurs = {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-classeur]'), function (zone) {
+    var projet = zone.getAttribute('data-classeur');
+    var onglets = Array.prototype.slice.call(zone.querySelectorAll('[role="tab"]'));
+    var panneaux = {};
+    onglets.forEach(function (o) { panneaux[o.getAttribute('data-inter')] = document.getElementById(o.getAttribute('aria-controls')); });
+    var courant = null;
+    function selectionner(id, opt) {
+      opt = opt || {};
+      var o = null;
+      onglets.forEach(function (t) { if (t.getAttribute('data-inter') === id) o = t; });
+      if (!o) o = onglets[0];
+      id = o.getAttribute('data-inter');
+      if (id === courant) { if (opt.focus) o.focus({ preventScroll: true }); return; }
+      courant = id;
+      onglets.forEach(function (t) {
+        var actif = t === o;
+        t.setAttribute('aria-selected', actif ? 'true' : 'false');
+        t.tabIndex = actif ? 0 : -1;
+        var p = panneaux[t.getAttribute('data-inter')];
+        if (p) { p.hidden = !actif; p.classList.remove('arrive'); }
+      });
+      var panneau = panneaux[id];
+      if (panneau && opt.anime !== false && !reduit) {
+        void panneau.offsetWidth;
+        panneau.classList.add('arrive');
+        setTimeout(function () { panneau.classList.remove('arrive'); }, 450);
+      }
+      if (opt.focus) o.focus({ preventScroll: true });
+      /* rangée de post-it défilante (mobile) : on la fait défiler seulement APRÈS la sélection, jamais pendant le focus ou le clic */
+      if (o.scrollIntoView) o.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: reduit ? 'auto' : 'smooth' });
+      if (opt.hash !== false) history.replaceState(history.state, '', '#' + projet + '/' + id);
+      if (opt.defiler && vue.scrollTop > zone.offsetTop) vue.scrollTop = Math.max(0, zone.offsetTop - 70);
+      document.dispatchEvent(new CustomEvent('intercalaire:actif', { detail: { projet: projet, id: id } }));
+    }
+
+    onglets.forEach(function (o, i) {
+      o.addEventListener('click', function () { selectionner(o.getAttribute('data-inter'), { defiler: true }); });
+      o.addEventListener('keydown', function (e) {
+        var n = onglets.length, j = -1;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % n;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + n) % n;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = n - 1;
+        if (j < 0) return;
+        e.preventDefault();
+        selectionner(onglets[j].getAttribute('data-inter'), { focus: true });
+      });
+    });
+    /* liens internes vers un intercalaire : <a data-intercalaire-lien="resultats"> */
+    zone.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('[data-intercalaire-lien]') : null;
+      if (!a) return;
+      e.preventDefault();
+      selectionner(a.getAttribute('data-intercalaire-lien'), { defiler: true });
+    });
+    classeurs[projet] = { selectionner: function (id, opt) { courant = courant === id && opt && opt.force ? null : courant; selectionner(id, opt); } };
+    /* le contenu d'un autre module peut demander un intercalaire */
+    document.addEventListener('intercalaire:aller', function (e) {
+      if (e.detail && e.detail.projet === projet) selectionner(e.detail.id, { defiler: true });
+    });
   });
 
   /* ---------- Dossiers : ouverture et fermeture ---------- */
@@ -75,7 +148,7 @@
   var declencheur = null;
   var ouvert = null;
 
-  function ouvrir(id, depuisHash) {
+  function ouvrir(id, depuisHash, sousId) {
     if (!projets[id] || ouvert === id) return;
     Object.keys(projets).forEach(function (k) { projets[k].hidden = k !== id; });
     titreOuvert.textContent = id.toUpperCase();
@@ -86,6 +159,7 @@
     vue.scrollTop = 0;
     document.body.classList.add('dossier-ouvert-actif');
     ouvert = id;
+    if (classeurs[id]) classeurs[id].selectionner(sousId || null, { hash: false, anime: false });
     if (!depuisHash) history.pushState({ dossier: id }, '', '#' + id);
     setTimeout(function () { boutonFermer.focus({ preventScroll: true }); }, reduit ? 0 : 600);
   }
@@ -128,11 +202,32 @@
 
   /* Lien direct (#prj-01) et bouton Précédent du navigateur */
   function suivreHash() {
-    var id = location.hash.slice(1);
-    if (projets[id]) ouvrir(id, true);
-    else fermer(true);
+    var morceaux = location.hash.slice(1).split('/');
+    var id = morceaux[0], sousId = morceaux[1] || null;
+    if (projets[id]) {
+      if (ouvert === id) { if (sousId && classeurs[id]) classeurs[id].selectionner(sousId, { hash: false }); }
+      else ouvrir(id, true, sousId);
+    } else fermer(true);
   }
   window.addEventListener('popstate', suivreHash);
   window.addEventListener('hashchange', suivreHash);
   if (location.hash) suivreHash();
+
+  /* Journal (PRJ-03) : « cf. D-04 » fait défiler jusqu'à l'entrée sans toucher au hash (qui sert à la navigation) */
+  var panJournal = document.getElementById('pan-journal');
+  if (panJournal) panJournal.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a.journal-renvoi') : null;
+    if (!a) return;
+    var cible = document.getElementById((a.getAttribute('href') || '').slice(1));
+    if (!cible || !panJournal.contains(cible)) return;
+    e.preventDefault();
+    cible.scrollIntoView({ block: 'center', behavior: reduit ? 'auto' : 'smooth' });
+    cible.focus({ preventScroll: true });
+  });
+
+  /* La barre du dossier ouvert reste collée en haut pour garder « Refermer » accessible ;
+     l'étiquette PRJ, elle, appartient au bord du dossier : on la masque dès que ce bord sort de l'écran. */
+  vue.addEventListener('scroll', function () {
+    document.body.classList.toggle('dossier-defile', vue.scrollTop > 12);
+  }, { passive: true });
 })();

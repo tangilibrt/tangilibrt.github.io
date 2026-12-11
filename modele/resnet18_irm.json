@@ -1,0 +1,34 @@
+{
+  "onnx": "resnet18_irm.onnx",
+  "classes": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "libelles": [
+    "Gliome",
+    "Méningiome",
+    "Pas de tumeur",
+    "Tumeur hypophysaire"
+  ],
+  "temperature": 1.245,
+  "seuil": 0.94,
+  "taille": 224,
+  "seuil_bordure": 10,
+  "imagenet_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "imagenet_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "fc_poids": "resnet18_irm_fc.bin",
+  "fc_forme": [
+    4,
+    512
+  ]
+}

@@ -14,19 +14,19 @@
   async function charger(base) {
     base = base || '';
     if (typeof ort === 'undefined') {
-      throw new Error('onnxruntime-web introuvable (CDN jsDelivr inaccessible)');
+      throw new Error(I18N.t('js_mnist_erreur_ort_absent'));
     }
     const urlJson = base + 'modele/cnngap_mnist.json';
     const reponse = await fetch(urlJson);
     if (!reponse.ok) {
-      throw new Error('fichier absent : ' + urlJson + ' (HTTP ' + reponse.status + ')');
+      throw new Error(I18N.t('js_mnist_erreur_fichier_absent', { url: urlJson, statut: reponse.status }));
     }
     config = await reponse.json();
 
     const urlOnnx = base + 'modele/' + config.onnx;
     const reponseOnnx = await fetch(urlOnnx);
     if (!reponseOnnx.ok) {
-      throw new Error('fichier absent : ' + urlOnnx + ' (HTTP ' + reponseOnnx.status + ')');
+      throw new Error(I18N.t('js_mnist_erreur_fichier_absent', { url: urlOnnx, statut: reponseOnnx.status }));
     }
     const octets = new Uint8Array(await reponseOnnx.arrayBuffer());
 
@@ -53,7 +53,7 @@
 
   /* entree : Float32Array(784) déjà normalisée → Float64Array(10) de probabilités. */
   async function predire(entree) {
-    if (!session) throw new Error('modèle non chargé');
+    if (!session) throw new Error(I18N.t('js_mnist_erreur_non_charge'));
     const tenseur = new ort.Tensor('float32', entree, [1, 1, 28, 28]);
     const feeds = {};
     feeds[config.entree] = tenseur;
@@ -86,20 +86,31 @@
     let occupe = false;
     let trace = false;
     let dernier = null;
+    let etatCourant = null;      /* { code, cle, valeurs } : de quoi réécrire le message dans l'autre langue */
+    let dernieresProbas = null;
+    let valAccuracy = null;
 
-    function etat(code, texte) {
+    function etat(code, cle, valeurs) {
       if (!elEtat) return;
+      etatCourant = { code: code, cle: cle, valeurs: valeurs };
       elEtat.dataset.etat = code;
-      elEtat.textContent = texte;
+      elEtat.textContent = I18N.t(cle, valeurs);
     }
 
     function pourcent(p) {
-      return (p * 100).toFixed(1).replace('.', ',') + ' %';
+      return I18N.t('js_format_pourcent', { valeur: I18N.nombre(p * 100, 1) });
+    }
+
+    function afficherAccuracy() {
+      if (elAccuracy && valAccuracy !== null) {
+        elAccuracy.textContent = I18N.t('js_format_pourcent', { valeur: I18N.nombre(valAccuracy * 100, 2) });
+      }
     }
 
     function viderAffichage() {
       if (elChiffre) elChiffre.textContent = '–';
       if (elConfiance) elConfiance.textContent = '';
+      dernieresProbas = null;
       for (let k = 0; k < 10; k++) {
         if (remplissages[k]) {
           remplissages[k].style.width = '0%';
@@ -183,6 +194,7 @@
     }
 
     function afficher(probas) {
+      dernieresProbas = probas;
       let meilleur = 0;
       for (let k = 1; k < 10; k++) if (probas[k] > probas[meilleur]) meilleur = k;
       const rejet = probas[meilleur] < SEUIL_REJET;
@@ -212,36 +224,37 @@
         }
       } catch (erreur) {
         console.error(erreur);
-        etat('erreur', 'Erreur pendant la prédiction : ' + erreur.message);
+        etat('erreur', 'js_mnist_erreur_prediction', { message: erreur.message });
       } finally {
         occupe = false;
       }
     }
 
     effacer();
-    etat('chargement', 'Modèle en chargement…');
+    etat('chargement', 'js_mnist_etat_chargement');
     charger('')
       .then(function (cfg) {
         pret = true;
-        if (elAccuracy) {
-          elAccuracy.textContent = (cfg.val_accuracy * 100).toFixed(2).replace('.', ',') + ' %';
-        }
-        etat('pret', 'Modèle prêt : dessinez un chiffre.');
+        valAccuracy = cfg.val_accuracy;
+        afficherAccuracy();
+        etat('pret', 'js_mnist_etat_pret');
         setInterval(cycle, PERIODE_MS);
       })
       .catch(function (erreur) {
         console.error(erreur);
-        etat('erreur', 'Modèle indisponible : ' + erreur.message);
+        etat('erreur', 'js_mnist_erreur_indisponible', { message: erreur.message });
       });
+
+    /* changement de langue : le texte déjà affiché est réécrit, sans relancer l'inférence */
+    document.addEventListener('langue-changee', function () {
+      if (etatCourant) etat(etatCourant.code, etatCourant.cle, etatCourant.valeurs);
+      afficherAccuracy();
+      if (dernieresProbas) afficher(dernieresProbas);
+    });
   }
 
   global.Mnist = { charger: charger, predire: predire, softmax: softmax };
 
-  if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initialiserInterface);
-    } else {
-      initialiserInterface();
-    }
-  }
+  /* I18N.pret se résout une fois le DOM prêt et la traduction appliquée (voir i18n.js) */
+  if (typeof document !== 'undefined' && global.I18N) global.I18N.pret.then(initialiserInterface);
 })(typeof window !== 'undefined' ? window : globalThis);

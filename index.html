@@ -1,14 +1,19 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tanguy Libert · Bureau d'études</title>
-<meta name="description" content="Portfolio de Tanguy Libert, technical AI product owner, ML enjoyer et co-fondateur de TrueFalse. Démo de reconnaissance de chiffres qui tourne dans le navigateur.">
+<title data-i18n="meta_titre">Tanguy Libert · Design Office</title>
+<meta name="description" content="Portfolio of Tanguy Libert, technical AI product owner, ML enjoyer and co-founder of TrueFalse. Handwritten digit recognition demo that runs in the browser." data-i18n-attr="content:meta_description">
+<meta property="og:title" content="Tanguy Libert · Design Office" data-i18n-attr="content:meta_titre">
+<meta property="og:description" content="Portfolio of Tanguy Libert, technical AI product owner, ML enjoyer and co-founder of TrueFalse. Handwritten digit recognition demo that runs in the browser." data-i18n-attr="content:meta_description">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Big+Shoulders+Stencil+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/bureau.css">
+<script src="js/i18n.js"></script>
 </head>
 <body>
 
@@ -19,17 +24,18 @@
 
   <!-- Cartouche-titre, tracé à l'ouverture de la page -->
   <header class="titre-bloc">
+    <div class="langue" role="group" aria-label="Language" data-i18n-attr="aria-label:interrupteur_langue_aria"><button type="button" lang="en" data-langue="en" aria-pressed="true" aria-label="English" title="English">EN</button><button type="button" lang="fr" data-langue="fr" aria-pressed="false" aria-label="Français" title="Français">FR</button></div>
     <svg class="titre-trace" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
       <rect x="2" y="2" width="596" height="166"/>
       <rect x="10" y="10" width="580" height="150"/>
     </svg>
-    <p class="surtitre">BUREAU D'ÉTUDES · PORTFOLIO</p>
+    <p class="surtitre" data-i18n="accueil_cartouche_surtitre">DESIGN OFFICE · PORTFOLIO</p>
     <h1>TANGUY LIBERT</h1>
     <p class="sous-titre" data-frappe="Technical AI product owner &amp; ML enjoyer">Technical AI product owner &amp; ML enjoyer</p>
     <div class="titre-cases">
-      <span><small>Dessiné</small>T. LIBERT</span>
-      <span><small>Révision</small>B</span>
-      <span><small>Date</small><b id="date-jour"></b></span>
+      <span><small data-i18n="accueil_cartouche_label_dessine">Drawn by</small>T. LIBERT</span>
+      <span><small data-i18n="accueil_cartouche_label_revision">Revision</small>B</span>
+      <span><small data-i18n="accueil_cartouche_label_date">Date</small><b id="date-jour"></b></span>
     </div>
   </header>
 
@@ -38,46 +44,45 @@
     <!-- Fiche d'identité : bloc-notes blanc -->
     <article class="bloc-notes fiche-identite" aria-labelledby="t-identite">
       <span class="scotch" aria-hidden="true"></span>
-      <h2 id="t-identite">Fiche d'identité</h2>
+      <h2 id="t-identite" data-i18n="accueil_fiche_titre">Identity sheet</h2>
       <div class="identite-haut">
-        <!-- À PERSONNALISER : remplacer le cadre par <img src="img/photo.jpg" alt="Tanguy Libert"> -->
-        <div class="photo" aria-hidden="true"><span>PHOTO</span></div>
+        <div class="photo photo-reelle"><img src="img/photo.webp" alt="Portrait of Tanguy Libert" width="84" height="112" data-i18n-attr="alt:accueil_fiche_photo_alt"></div>
         <dl class="champs">
-          <dt>Nom</dt><dd>Tanguy Libert</dd>
-          <dt>Statut</dt><dd>Élève ingénieur, apprenti</dd>
+          <dt data-i18n="accueil_fiche_nom_label">Name</dt><dd>Tanguy Libert</dd>
+          <dt data-i18n="accueil_fiche_statut_label">Status</dt><dd data-i18n="accueil_fiche_statut">Engineering apprentice</dd>
         </dl>
       </div>
       <!-- À PERSONNALISER : formation, poste, recherche, intérêts -->
       <dl class="champs">
-        <dt>Formation</dt><dd>EFREI Paris, cycle ingénieur, diplôme 2027</dd>
-        <dt>Poste</dt><dd>Technical AI Product Owner, Data Lab (aéronautique)</dd>
-        <dt>Start-up</dt><dd>Co-fondateur de TrueFalse</dd>
-        <dt>Je cherche</dt><dd>Stage de fin d'études en machine learning, mars 2027</dd>
-        <dt>Intérêts</dt><dd>Aviation, simulation de vol, cartographie, snowboard</dd>
+        <dt data-i18n="accueil_fiche_formation_label">Education</dt><dd data-i18n="accueil_fiche_formation">EFREI Paris, engineering programme, graduating 2027</dd>
+        <dt data-i18n="accueil_fiche_poste_label">Role</dt><dd data-i18n="accueil_fiche_poste">Technical AI Product Owner, Data Lab (aeronautics)</dd>
+        <dt data-i18n="accueil_fiche_startup_label">Start-up</dt><dd data-i18n="accueil_fiche_startup">Co-founder of TrueFalse</dd>
+        <dt data-i18n="accueil_fiche_recherche_label">Looking for</dt><dd data-i18n="accueil_fiche_recherche">End-of-studies internship in machine learning, March 2027</dd>
+        <dt data-i18n="accueil_fiche_interets_label">Interests</dt><dd data-i18n="accueil_fiche_interets">Aviation, flight simulation, cartography, snowboarding</dd>
       </dl>
-      <h3>Contact</h3>
+      <h3 data-i18n="accueil_fiche_contact_titre">Contact</h3>
       <ul class="contacts">
         <li><span>GitHub</span><a href="https://github.com/tangilibrt" rel="noopener">github.com/tangilibrt</a></li>
         <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/tanguy-libert-157653221/" rel="noopener">linkedin.com/in/tanguy-libert-157653221</a></li>
-        <li><span>Mail</span><a href="mailto:tangilibrt@gmail.com">tangilibrt@gmail.com</a></li>
+        <li><span data-i18n="accueil_fiche_contact_mail_label">Mail</span><a href="mailto:tangilibrt@gmail.com">tangilibrt@gmail.com</a></li>
       </ul>
-      <p class="annotation">toutes les démos tournent dans votre navigateur</p>
+      <p class="annotation" data-i18n="accueil_fiche_annotation">every demo runs in your browser</p>
     </article>
 
     <!-- Les dossiers -->
     <section class="dossiers" aria-labelledby="t-dossiers">
-      <h2 id="t-dossiers" class="legende-table">DOSSIERS EN COURS · 3</h2>
+      <h2 id="t-dossiers" class="legende-table" data-i18n="accueil_dossiers_titre">FILES IN PROGRESS · 3</h2>
 
       <button class="dossier" type="button" data-ouvre="prj-01" style="--r:-3deg;--d:0">
         <span class="dos" aria-hidden="true"><span class="onglet">PRJ-01</span></span>
         <span class="feuilles-apercu" aria-hidden="true"><i class="fa-bleue"></i><i class="fa-blanche"></i></span>
         <span class="couverture">
           <span class="etiquette">
-            <small>DOSSIER N° PRJ-01</small>
-            <strong>Reconnaissance de chiffres manuscrits</strong>
+            <small data-i18n="accueil_dossier_prj01_numero">FILE NO. PRJ-01</small>
+            <strong data-i18n="accueil_dossier_prj01_titre">Handwritten digit recognition</strong>
             <small>Deep learning · PyTorch · ONNX</small>
           </span>
-          <span class="pied-dossier"><span class="contenu-dossier" aria-hidden="true">2 planches · démo</span><span class="tampon-dossier tampon-ok">EN LIGNE</span></span>
+          <span class="pied-dossier"><span class="contenu-dossier" aria-hidden="true" data-i18n="accueil_dossier_prj01_contenu">2 sheets · demo</span><span class="tampon-dossier tampon-ok" data-i18n="accueil_dossier_prj01_tampon">LIVE</span></span>
         </span>
       </button>
 
@@ -86,29 +91,30 @@
         <span class="feuilles-apercu" aria-hidden="true"><i class="fa-bleue"></i><i class="fa-blanche"></i></span>
         <span class="couverture">
           <span class="etiquette">
-            <small>DOSSIER N° PRJ-02</small>
-            <strong>Atterrissage automatique</strong>
-            <small>Apprentissage par renforcement</small>
+            <small data-i18n="accueil_dossier_prj02_numero">FILE NO. PRJ-02</small>
+            <strong data-i18n="accueil_dossier_prj02_titre">Automatic landing</strong>
+            <small data-i18n="accueil_dossier_prj02_sous_titre">Reinforcement learning</small>
           </span>
-          <span class="pied-dossier"><span class="contenu-dossier" aria-hidden="true">avant-projet</span><span class="tampon-dossier tampon-etude">EN ÉTUDE</span></span>
+          <span class="pied-dossier"><span class="contenu-dossier" aria-hidden="true" data-i18n="accueil_dossier_prj02_contenu">draft study</span><span class="tampon-dossier tampon-etude" data-i18n="accueil_dossier_prj02_tampon">IN STUDY</span></span>
         </span>
       </button>
 
-      <button class="dossier dossier-scelle" type="button" data-scelle style="--r:-1.5deg;--d:2" aria-label="Dossier PRJ-03, pas encore ouvert">
+      <button class="dossier" type="button" data-ouvre="prj-03" style="--r:-1.5deg;--d:2">
         <span class="dos" aria-hidden="true"><span class="onglet">PRJ-03</span></span>
+        <span class="feuilles-apercu" aria-hidden="true"><i class="fa-bleue"></i><i class="fa-blanche"></i></span>
         <span class="couverture">
           <span class="etiquette">
-            <small>DOSSIER N° PRJ-03</small>
-            <strong>Réservé</strong>
-            <small>Prochain projet</small>
+            <small data-i18n="accueil_dossier_prj03_numero">FILE NO. PRJ-03</small>
+            <strong data-i18n="accueil_dossier_prj03_titre">Brain tumour MRI classification</strong>
+            <small>Deep learning · Transfer learning · ONNX</small>
           </span>
-          <span class="bande-scellee" aria-hidden="true">À VENIR · À VENIR · À VENIR · À VENIR</span>
+          <span class="pied-dossier"><span class="contenu-dossier" aria-hidden="true" data-i18n="accueil_dossier_prj03_contenu">8 tabs · demo</span><span class="tampon-dossier tampon-ok" data-i18n="accueil_dossier_prj03_tampon">LIVE</span></span>
         </span>
       </button>
 
       <p class="annotation fleche-annotation" aria-hidden="true">
         <svg viewBox="0 0 120 60"><path d="M110 10 C 80 50, 40 50, 12 30 M12 30 l14 -2 M12 30 l6 12"/></svg>
-        ouvrez un dossier
+        <span data-i18n="accueil_fleche_texte">open a project file</span>
       </p>
     </section>
   </div>
@@ -118,7 +124,10 @@
 <div id="vue-dossier" hidden>
   <div class="barre-dossier">
     <span class="onglet-ouvert" id="titre-ouvert">PRJ-01</span>
-    <button type="button" class="tampon" id="refermer">Refermer le dossier ✕</button>
+    <div class="barre-actions">
+      <div class="langue" role="group" aria-label="Language" data-i18n-attr="aria-label:interrupteur_langue_aria"><button type="button" lang="en" data-langue="en" aria-pressed="true" aria-label="English" title="English">EN</button><button type="button" lang="fr" data-langue="fr" aria-pressed="false" aria-label="Français" title="Français">FR</button></div>
+      <button type="button" class="tampon" id="refermer"><span data-i18n="dossier_bouton_refermer">Close project file</span> ✕</button>
+    </div>
   </div>
 
   <div class="dossier-ouvert">
@@ -130,38 +139,38 @@
       <!-- Feuille 1 : la planche de démo (papier bleu) -->
       <section class="feuille planche" style="--i:0">
         <header class="entete-planche">
-          <p class="surtitre">PL-01 · DÉMONSTRATION</p>
-          <h2 id="t-prj-01">Reconnaissance de chiffres manuscrits</h2>
+          <p class="surtitre" data-i18n="prj01_planche_surtitre">PL-01 · DEMONSTRATION</p>
+          <h2 id="t-prj-01" data-i18n="prj01_planche_titre">Handwritten digit recognition</h2>
         </header>
 
         <div class="grille-demo">
           <figure class="vue vue-a">
-            <figcaption class="legende">VUE A · dessinez un chiffre</figcaption>
+            <figcaption class="legende" data-i18n="prj01_vue_a_legende">VIEW A · draw a digit</figcaption>
             <div class="cote-cadre">
               <div class="cote cote-h"><i>◀</i><b></b><span>280 px</span><b></b><i>▶</i></div>
               <div class="cote-lateral">
                 <div class="cote cote-v"><i>▲</i><b></b><span>280 px</span><b></b><i>▼</i></div>
-                <canvas id="dessin" width="280" height="280" aria-label="Zone de dessin : tracez un chiffre"></canvas>
+                <canvas id="dessin" width="280" height="280" aria-label="Drawing area: draw a digit" data-i18n-attr="aria-label:prj01_dessin_aria"></canvas>
               </div>
             </div>
-            <button id="effacer" type="button" class="tampon">Effacer</button>
+            <button id="effacer" type="button" class="tampon"><span data-i18n="prj01_bouton_effacer">Clear</span></button>
           </figure>
 
           <div class="vue vue-res">
-            <p class="legende">RÉSULTAT · inférence</p>
+            <p class="legende" data-i18n="prj01_vue_res_legende">RESULT · inference</p>
             <div class="prediction">
               <output id="chiffre" for="dessin">–</output>
               <div class="confiance-bloc">
-                <span class="etiquette-mini">Confiance</span>
+                <span class="etiquette-mini" data-i18n="prj01_confiance_label">Confidence</span>
                 <span id="confiance"></span>
-                <span class="etiquette-mini">Seuil de rejet 60 % → « ? »</span>
+                <span class="etiquette-mini" data-i18n="prj01_seuil_rejet">Rejection threshold 60% → “?”</span>
               </div>
               <figure class="vue-b">
-                <figcaption class="legende">DÉTAIL B · 5:1</figcaption>
-                <canvas id="apercu" width="28" height="28" aria-label="Image 28 par 28 envoyée au modèle"></canvas>
+                <figcaption class="legende" data-i18n="prj01_detail_b_legende">DETAIL B · 5:1</figcaption>
+                <canvas id="apercu" width="28" height="28" aria-label="28 by 28 image sent to the model" data-i18n-attr="aria-label:prj01_apercu_aria"></canvas>
               </figure>
             </div>
-            <div id="barres" class="barres" role="group" aria-label="Probabilités par classe">
+            <div id="barres" class="barres" role="group" aria-label="Probabilities per class" data-i18n-attr="aria-label:prj01_barres_aria">
               <div class="graduation" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 %</span></div>
               <div class="barre"><span class="barre-label">0</span><div class="barre-piste"><div class="barre-remplissage" data-classe="0"></div></div><span class="barre-valeur" data-classe="0"></span></div>
               <div class="barre"><span class="barre-label">1</span><div class="barre-piste"><div class="barre-remplissage" data-classe="1"></div></div><span class="barre-valeur" data-classe="1"></span></div>
@@ -174,47 +183,47 @@
               <div class="barre"><span class="barre-label">8</span><div class="barre-piste"><div class="barre-remplissage" data-classe="8"></div></div><span class="barre-valeur" data-classe="8"></span></div>
               <div class="barre"><span class="barre-label">9</span><div class="barre-piste"><div class="barre-remplissage" data-classe="9"></div></div><span class="barre-valeur" data-classe="9"></span></div>
             </div>
-            <p id="etat" data-etat="chargement" role="status">Modèle en chargement…</p>
+            <p id="etat" data-etat="chargement" role="status">Loading model…</p>
           </div>
 
           <figure class="vue vue-c">
-            <figcaption class="legende">COUPE C-C · du dessin à la prédiction</figcaption>
+            <figcaption class="legende" data-i18n="prj01_coupe_legende">SECTION C-C · from drawing to prediction</figcaption>
             <ol class="chaine">
-              <li>Dessin 280²</li><li>Boîte englobante</li><li>Carré</li><li>20 × 20</li><li>28 × 28</li>
-              <li>Centre de masse</li><li>Normalisation</li><li class="modele">CNN_GAP</li><li>Softmax</li>
+              <li data-i18n="prj01_chaine_dessin">Drawing 280²</li><li data-i18n="prj01_chaine_boite">Bounding box</li><li data-i18n="prj01_chaine_carre">Square</li><li>20 × 20</li><li>28 × 28</li>
+              <li data-i18n="prj01_chaine_centre">Centre of mass</li><li data-i18n="prj01_chaine_normalisation">Normalisation</li><li class="modele">CNN_GAP</li><li>Softmax</li>
             </ol>
           </figure>
         </div>
-        <div class="cartouche" data-titre="Chiffres manuscrits" data-num="PL-01" data-echelle="5:1" data-folio="1/2"></div>
+        <div class="cartouche" data-titre="Handwritten digits" data-num="PL-01" data-echelle="5:1" data-folio="1/2" data-i18n-attr="data-titre:prj01_cartouche_titre"></div>
       </section>
 
       <!-- Feuille 2 : la fiche de spécifications (bloc-notes) -->
-      <section class="feuille bloc-notes fiche-spec" style="--i:1" aria-label="Fiche de spécifications">
+      <section class="feuille bloc-notes fiche-spec" style="--i:1" aria-label="Specification sheet" data-i18n-attr="aria-label:prj01_fiche_aria">
         <span class="scotch" aria-hidden="true"></span>
-        <p class="ref-fiche">FICHE DE SPÉCIFICATIONS · PRJ-01</p>
-        <h3>Objectif</h3>
-        <p>Reconnaître un chiffre dessiné à la main, en direct, sans aucun serveur : le modèle tourne dans le navigateur.</p>
-        <h3>Caractéristiques</h3>
+        <p class="ref-fiche" data-i18n="prj01_fiche_ref">SPECIFICATION SHEET · PRJ-01</p>
+        <h3 data-i18n="prj01_fiche_objectif_titre">Objective</h3>
+        <p data-i18n="prj01_fiche_objectif_texte">Recognise a hand-drawn digit live, with no server at all: the model runs in the browser.</p>
+        <h3 data-i18n="prj01_fiche_caracteristiques_titre">Characteristics</h3>
         <dl class="champs">
-          <dt>Données</dt><dd>MNIST : 55 000 train · 5 000 validation · 10 000 test</dd>
-          <dt>Modèle</dt><dd>CNN_GAP : 3 conv (32 / 64 / 256), BatchNorm, global average pooling</dd>
-          <dt>Paramètres</dt><dd>169 450</dd>
-          <dt>Entraînement</dt><dd>AdamW (lr 1e-3, wd 0,01), cosinus 30 epochs, early stopping</dd>
-          <dt>Régularisation</dt><dd>augmentation (±10°, ±10 %), dropout 0,25</dd>
-          <dt>Val. accuracy</dt><dd><span id="val-accuracy">…</span></dd>
+          <dt data-i18n="prj01_fiche_donnees_label">Data</dt><dd data-i18n="prj01_fiche_donnees">MNIST: 55,000 train · 5,000 validation · 10,000 test</dd>
+          <dt data-i18n="prj01_fiche_modele_label">Model</dt><dd data-i18n="prj01_fiche_modele">CNN_GAP: 3 conv (32 / 64 / 256), BatchNorm, global average pooling</dd>
+          <dt data-i18n="prj01_fiche_parametres_label">Parameters</dt><dd>169 450</dd>
+          <dt data-i18n="prj01_fiche_entrainement_label">Training</dt><dd data-i18n="prj01_fiche_entrainement">AdamW (lr 1e-3, wd 0.01), cosine schedule 30 epochs, early stopping</dd>
+          <dt data-i18n="prj01_fiche_regularisation_label">Regularisation</dt><dd data-i18n="prj01_fiche_regularisation">augmentation (±10°, ±10%), dropout 0.25</dd>
+          <dt data-i18n="prj01_fiche_val_accuracy_label">Val. accuracy</dt><dd><span id="val-accuracy">…</span></dd>
         </dl>
-        <h3>Démarche</h3>
+        <h3 data-i18n="prj01_fiche_demarche_titre">Approach</h3>
         <ol class="etapes">
-          <li>MLP de référence, puis CNN : 97,5 % → 99,0 %</li>
-          <li>Ablation, une technique à la fois : augmentation, dropout, weight decay, BatchNorm, scheduler</li>
-          <li>Global average pooling : 4,5 fois moins de paramètres, robuste aux décalages</li>
-          <li>Prétraitement « à la MNIST » du dessin, export ONNX</li>
-          <li>Prétraitement réécrit en JavaScript, parité Python / JS vérifiée à 10⁻⁴</li>
+          <li data-i18n="prj01_demarche_1">Baseline MLP, then CNN: 97.5% → 99.0%</li>
+          <li data-i18n="prj01_demarche_2">Ablation, one technique at a time: augmentation, dropout, weight decay, BatchNorm, scheduler</li>
+          <li data-i18n="prj01_demarche_3">Global average pooling: 4.5 times fewer parameters, robust to shifts</li>
+          <li data-i18n="prj01_demarche_4">“MNIST-style” preprocessing of the drawing, ONNX export</li>
+          <li data-i18n="prj01_demarche_5">Preprocessing rewritten in JavaScript, Python / JS parity verified to 10⁻⁴</li>
         </ol>
-        <h3>Outils</h3>
+        <h3 data-i18n="prj01_fiche_outils_titre">Tools</h3>
         <p class="puces"><span>PyTorch</span><span>NumPy</span><span>ONNX</span><span>onnxruntime-web</span><span>JavaScript</span></p>
         <!-- À PERSONNALISER : lien vers le dépôt du projet -->
-        <p class="annotation">code source : <a href="https://github.com/tangilibrt" rel="noopener">github.com/tangilibrt</a></p>
+        <p class="annotation" data-i18n-html="prj01_fiche_code_source">source code: <a href="https://github.com/tangilibrt" rel="noopener">github.com/tangilibrt</a></p>
       </section>
     </article>
 
@@ -222,10 +231,10 @@
     <article class="contenu-projet" data-projet="prj-02" aria-labelledby="t-prj-02" hidden>
       <section class="feuille planche" style="--i:0">
         <header class="entete-planche">
-          <p class="surtitre">PL-02 · AVANT-PROJET</p>
-          <h2 id="t-prj-02">Atterrissage automatique par renforcement</h2>
+          <p class="surtitre" data-i18n="prj02_planche_surtitre">PL-02 · DRAFT STUDY</p>
+          <h2 id="t-prj-02" data-i18n="prj02_planche_titre">Automatic landing by reinforcement learning</h2>
         </header>
-        <svg class="croquis" viewBox="0 0 800 340" role="img" aria-label="Croquis : piste, plan de descente à 3 degrés, avion">
+        <svg class="croquis" viewBox="0 0 800 340" role="img" aria-label="Sketch: runway, 3 degree glide slope, aircraft" data-i18n-attr="aria-label:prj02_croquis_aria">
           <g class="trace-croquis" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="20" y1="290" x2="780" y2="290" stroke-dasharray="7 6"/>
             <rect x="470" y="290" width="290" height="14" stroke-dasharray="7 6"/>
@@ -244,31 +253,505 @@
             <line x1="470" y1="324" x2="760" y2="324"/>
             <path d="M470 324 l9 -4 v8z M760 324 l-9 -4 v8z" stroke="none"/>
           </g>
-          <text x="615" y="318" text-anchor="middle" fill="currentColor" font-size="14">PISTE</text>
-          <text x="40" y="136" fill="currentColor" font-size="14">PLAN DE DESCENTE 3°</text>
-          <text x="236" y="150" fill="currentColor" font-size="13">AGENT</text>
+          <text x="615" y="318" text-anchor="middle" fill="currentColor" font-size="14" data-i18n="prj02_croquis_piste">RUNWAY</text>
+          <text x="40" y="136" fill="currentColor" font-size="14" data-i18n="prj02_croquis_plan_descente">3° GLIDE SLOPE</text>
+          <text x="236" y="150" fill="currentColor" font-size="13" data-i18n="prj02_croquis_agent">AGENT</text>
         </svg>
-        <p class="nota">NOTA : croquis de principe, hors échelle.</p>
-        <div class="cartouche" data-titre="Atterrissage RL" data-num="PL-02" data-echelle="N/A" data-folio="1/2"></div>
+        <p class="nota" data-i18n="prj02_nota">NOTE: schematic sketch, not to scale.</p>
+        <div class="cartouche" data-titre="RL landing" data-num="PL-02" data-echelle="N/A" data-folio="1/2" data-i18n-attr="data-titre:prj02_cartouche_titre"></div>
       </section>
 
-      <section class="feuille bloc-notes fiche-spec" style="--i:1" aria-label="Fiche de spécifications">
+      <section class="feuille bloc-notes fiche-spec" style="--i:1" aria-label="Specification sheet" data-i18n-attr="aria-label:prj02_fiche_aria">
         <span class="scotch" aria-hidden="true"></span>
-        <p class="ref-fiche">FICHE DE SPÉCIFICATIONS · PRJ-02</p>
-        <h3>Objectif</h3>
-        <p>Entraîner un agent qui pose un avion seul : suivre le plan de descente à 3° et toucher la piste en douceur.</p>
-        <h3>Pistes envisagées</h3>
+        <p class="ref-fiche" data-i18n="prj02_fiche_ref">SPECIFICATION SHEET · PRJ-02</p>
+        <h3 data-i18n="prj02_fiche_objectif_titre">Objective</h3>
+        <p data-i18n="prj02_fiche_objectif_texte">Train an agent that lands an aircraft on its own: follow the 3° glide slope and touch down gently on the runway.</p>
+        <h3 data-i18n="prj02_fiche_pistes_titre">Options considered</h3>
         <dl class="champs">
-          <dt>Environnement</dt><dd>simulateur de vol piloté depuis Python</dd>
-          <dt>Observation</dt><dd>altitude, vitesses, assiette, écart au plan de descente</dd>
-          <dt>Actions</dt><dd>profondeur, ailerons, gaz</dd>
-          <dt>Récompense</dt><dd>suivre le plan, toucher doux, rester dans l'axe</dd>
-          <dt>Algorithmes</dt><dd>PPO, SAC</dd>
+          <dt data-i18n="prj02_fiche_environnement_label">Environment</dt><dd data-i18n="prj02_fiche_environnement">flight simulator driven from Python</dd>
+          <dt data-i18n="prj02_fiche_observation_label">Observation</dt><dd data-i18n="prj02_fiche_observation">altitude, speeds, attitude, deviation from the glide slope</dd>
+          <dt data-i18n="prj02_fiche_actions_label">Actions</dt><dd data-i18n="prj02_fiche_actions">elevator, ailerons, throttle</dd>
+          <dt data-i18n="prj02_fiche_recompense_label">Reward</dt><dd data-i18n="prj02_fiche_recompense">follow the glide slope, touch down softly, stay on the centreline</dd>
+          <dt data-i18n="prj02_fiche_algorithmes_label">Algorithms</dt><dd>PPO, SAC</dd>
         </dl>
-        <h3>État</h3>
-        <p>Avant-projet. Le dossier sera complété au fil de l'étude.</p>
-        <p class="annotation">prochaine étape : les bases du RL</p>
+        <h3 data-i18n="prj02_fiche_etat_titre">Status</h3>
+        <p data-i18n="prj02_fiche_etat_texte">Draft study. The file will be completed as the study progresses.</p>
+        <p class="annotation" data-i18n="prj02_fiche_prochaine_etape">next step: RL basics</p>
       </section>
+    </article>
+
+    <!-- ===================== PRJ-03 ===================== -->
+    <article class="contenu-projet contenu-classeur" data-projet="prj-03" aria-labelledby="t-prj-03" hidden>
+      <header class="entete-planche entete-classeur">
+        <p class="surtitre" data-i18n="prj03_entete_surtitre">PRJ-03 · COMPLETE FILE</p>
+        <h2 id="t-prj-03" data-i18n="prj03_entete_titre">Brain tumour MRI classification</h2>
+      </header>
+      <div class="classeur" data-classeur="prj-03">
+      <div class="inter-pile">
+      <div class="postits" role="tablist" aria-orientation="horizontal" aria-label="Tabs of the PRJ-03 file" data-i18n-attr="aria-label:prj03_onglets_aria">
+        <button type="button" role="tab" class="postit" id="ong-donnees" aria-controls="pan-donnees" aria-selected="true" tabindex="0" data-inter="donnees" style="--c:#f3e28a;--rot:-1.2deg;--dy:3px"><span class="num">01</span><span class="nom" data-i18n="prj03_onglet_donnees">Data</span></button>
+        <button type="button" role="tab" class="postit" id="ong-pipeline" aria-controls="pan-pipeline" aria-selected="false" tabindex="-1" data-inter="pipeline" style="--c:#f0b6c4;--rot:0.9deg;--dy:5px"><span class="num">02</span><span class="nom" data-i18n="prj03_onglet_pipeline">Pipeline</span></button>
+        <button type="button" role="tab" class="postit" id="ong-architecture" aria-controls="pan-architecture" aria-selected="false" tabindex="-1" data-inter="architecture" style="--c:#b9dca4;--rot:-0.5deg;--dy:2px"><span class="num">03</span><span class="nom" data-i18n="prj03_onglet_architecture">Architecture</span></button>
+        <button type="button" role="tab" class="postit" id="ong-entrainement" aria-controls="pan-entrainement" aria-selected="false" tabindex="-1" data-inter="entrainement" style="--c:#acd0ea;--rot:1.4deg;--dy:4px"><span class="num">04</span><span class="nom" data-i18n="prj03_onglet_entrainement">Training</span></button>
+        <button type="button" role="tab" class="postit" id="ong-resultats" aria-controls="pan-resultats" aria-selected="false" tabindex="-1" data-inter="resultats" style="--c:#f2c08c;--rot:-0.9deg;--dy:6px"><span class="num">05</span><span class="nom" data-i18n="prj03_onglet_resultats">Results</span></button>
+        <button type="button" role="tab" class="postit" id="ong-interpretabilite" aria-controls="pan-interpretabilite" aria-selected="false" tabindex="-1" data-inter="interpretabilite" style="--c:#cdbce4;--rot:0.6deg;--dy:3px"><span class="num">06</span><span class="nom" data-i18n="prj03_onglet_interpretabilite">Interpretability</span></button>
+        <button type="button" role="tab" class="postit" id="ong-demo" aria-controls="pan-demo" aria-selected="false" tabindex="-1" data-inter="demo" style="--c:#a3d9d0;--rot:-1.4deg;--dy:5px"><span class="num">07</span><span class="nom" data-i18n="prj03_onglet_demo">Demo</span></button>
+        <button type="button" role="tab" class="postit" id="ong-journal" aria-controls="pan-journal" aria-selected="false" tabindex="-1" data-inter="journal" style="--c:#eeaa9d;--rot:1.0deg;--dy:2px"><span class="num">08</span><span class="nom" data-i18n="prj03_onglet_journal">Log</span></button>
+      </div>
+      <section class="inter-feuille bloc-notes inter-donnees" role="tabpanel" id="pan-donnees" aria-labelledby="ong-donnees" tabindex="0">
+<span class="scotch" aria-hidden="true"></span>
+<p class="ref-fiche" data-i18n="prj03_donnees_ref">PRJ-03 · DATA</p>
+<h3 data-i18n="prj03_donnees_jeu_titre">The dataset</h3>
+<p data-i18n-html="prj03_donnees_jeu_texte">I use the Kaggle dataset <code>masoudnickparvar/brain-tumor-mri-dataset</code>: 2D brain MRI slices in four classes, <code>glioma</code>, <code>meningioma</code>, <code>notumor</code> (no tumour) and <code>pituitary</code> (pituitary tumour). The raw files are never modified: each discarded image keeps its reason in an inventory.</p>
+
+<h3 data-i18n="prj03_donnees_nettoyage_titre">Cleaning</h3>
+<ul>
+  <li data-i18n-html="prj03_donnees_nettoyage_doublons"><strong>Exact duplicates</strong> (md5 hash): 187 copies removed, one image kept per group in each set. No exact duplicate between Training and Testing, or between two classes.</li>
+  <li data-i18n-html="prj03_donnees_nettoyage_quasi"><strong>Near-duplicates</strong>: candidates found by perceptual hash (Hamming distance ≤ 4), confirmed by correlation of images downscaled to 64 × 64 (≥ 0.98 within a set, ≥ 0.95 between Training and Testing, a more permissive threshold where a leak is costly). Pairs are merged into connected groups.</li>
+  <li data-i18n-html="prj03_donnees_nettoyage_labels"><strong>Contradictory labels</strong>: a group mixing several classes is removed entirely (2 fewer gliomas in the test set).</li>
+  <li data-i18n-html="prj03_donnees_nettoyage_fuite"><strong>Train/test data leakage avoided</strong>: if a group touches the test set, I keep one test image and remove those from train.</li>
+</ul>
+<p data-i18n-html="prj03_donnees_nettoyage_bilan">In total, 1,441 images are removed (exact duplicates included), of which 1,187 <code>notumor</code>: 65.9% of the class. The <code>notumor</code> source was massively pre-augmented: the groups are variants (brightness, contrast, sharpness, cropping) of the same MRI, sometimes straddling Training and Testing. Keeping them would have counted the same MRI up to 28 times and distorted the test. Scores published on this dataset without this cleaning are probably optimistic.</p>
+
+<h3 data-i18n="prj03_donnees_decoupage_titre">Final split</h3>
+<p data-i18n="prj03_donnees_decoupage_texte">The validation set is drawn from the cleaned Training set (15%, stratified by class, seed 0). No hash is shared between the three sets.</p>
+<div class="table-defil"><table>
+  <thead>
+    <tr><th data-i18n="prj03_donnees_tableau_jeu">Set</th><th>glioma</th><th>meningioma</th><th>notumor</th><th>pituitary</th><th data-i18n="prj03_donnees_tableau_total">Total</th></tr>
+  </thead>
+  <tbody>
+    <tr><td data-i18n="prj03_donnees_tableau_train">Train</td><td>1 173</td><td>1 084</td><td>331</td><td>1 129</td><td>3 717</td></tr>
+    <tr><td data-i18n="prj03_donnees_tableau_validation">Validation</td><td>207</td><td>191</td><td>59</td><td>199</td><td>656</td></tr>
+    <tr><td data-i18n="prj03_donnees_tableau_test">Test</td><td>379</td><td>382</td><td>223</td><td>400</td><td>1 384</td></tr>
+  </tbody>
+</table></div>
+<p data-i18n-html="prj03_donnees_decoupage_notumor"><code>notumor</code> now makes up only 8.9% of train against 16.1% of test. Accuracy is therefore not comparable from one set to another: macro-F1 is the main metric. A weighted loss compensates for the imbalance.</p>
+
+<h3 data-i18n="prj03_donnees_biais_titre">A source bias</h3>
+<p data-i18n-html="prj03_donnees_biais_texte">The median image size is 512 × 512 for the three tumour classes, against 230 × 244 for <code>notumor</code>. This class comes from a different source than the tumours. The model may learn to recognise the source (size, sharpness, padding bands, contrast) rather than the absence of a tumour. To measure this shortcut, I trained a decision tree that sees only the original width and height: it predicts <code>notumor</code> at 0.944. The bias is real and it will weigh on the results (see the Results tab).</p>
+<figure><img src="img/prj-03/exemples_classes_en.webp" alt="Grid of 24 original train MRI, 6 per class (glioma, meningioma, notumor, pituitary), each titled with its size in pixels: 512 × 512 for almost all tumours, varied and often smaller sizes for notumor." width="1600" height="1144" loading="lazy" data-i18n-src="prj03_donnees_figure_src" data-i18n-attr="alt:prj03_donnees_figure_alt"><figcaption data-i18n="prj03_donnees_figure_legende">Train examples per class, with each image's original size: the source bias is visible to the naked eye.</figcaption></figure>
+      </section>
+      <section class="inter-feuille bloc-notes inter-pipeline" role="tabpanel" id="pan-pipeline" aria-labelledby="ong-pipeline" tabindex="0" hidden>
+<span class="scotch" aria-hidden="true"></span>
+<p class="ref-fiche" data-i18n="prj03_pipeline_ref">PRJ-03 · PIPELINE</p>
+<h3 data-i18n="prj03_pipeline_pretraitement_titre">Preprocessing, done once</h3>
+<p data-i18n="prj03_pipeline_intro">Images are preprocessed once, then saved as 224 × 224 PNG. All classes go through exactly the same steps.</p>
+<ul>
+  <li data-i18n-html="prj03_pipeline_gris"><strong>Greyscale</strong>: the dataset mixes images in <code>L</code>, <code>RGB</code> and <code>P</code> (palette) modes. Everything is converted to a single channel: an MRI is black and white, RGB would only triple the data.</li>
+  <li data-i18n-html="prj03_pipeline_recadrage"><strong>Cropping</strong> of black borders (bounding box of pixels above a threshold of about 10, because of JPEG noise).</li>
+  <li data-i18n-html="prj03_pipeline_padding"><strong>Padding to a square</strong> with black, image centred: no distortion. 78% of images are already square.</li>
+  <li data-i18n-html="prj03_pipeline_redimensionnement"><strong>Resizing to 224 × 224</strong>, the ImageNet training size, and a good speed compromise.</li>
+  <li data-i18n-html="prj03_pipeline_normalisation"><strong>Normalisation</strong>: μ = 0.1943 and σ = 0.1810 for the CNN (computed on the preprocessed train set). For resnet18, the grey channel is repeated 3 times and normalised with ImageNet values.</li>
+</ul>
+
+<h3 data-i18n="prj03_pipeline_augmentations_titre">Augmentations (train only)</h3>
+<ul>
+  <li data-i18n="prj03_pipeline_aug_rotation">Rotation ±10°, translation ±5%, zoom from 0.9 to 1.1.</li>
+  <li data-i18n="prj03_pipeline_aug_luminosite">Brightness and contrast ±10%.</li>
+  <li data-i18n="prj03_pipeline_aug_symetrie">Horizontal flip (a tumour can be on either side). No vertical flip: a brain is never upside down.</li>
+  <li data-i18n-html="prj03_pipeline_aug_degradation"><strong>Resolution degradation</strong>: random downscaling to a size between 112 and 224, then upscaling back to 224, and occasional slight Gaussian blur.</li>
+</ul>
+<p data-i18n-html="prj03_pipeline_aug_explication">The last augmentation addresses the source bias. <code>notumor</code> images are smaller and rendered differently: without it, sharpness alone would be enough to guess the class. By randomly degrading the resolution of train images, I make this signal less reliable. This mitigates the shortcut without claiming to eliminate it.</p>
+<figure><img src="img/prj-03/batch_augmente_en.webp" alt="Sixteen MRI from a training batch after augmentation: slight rotations and translations, modified contrast, flips, and several images blurred by the resolution degradation." width="1600" height="487" loading="lazy" data-i18n-src="prj03_pipeline_figure_src" data-i18n-attr="alt:prj03_pipeline_figure_alt"><figcaption data-i18n="prj03_pipeline_figure_legende">A train batch after augmentation: some images are deliberately degraded (downscaled then upscaled).</figcaption></figure>
+      </section>
+      <section class="inter-feuille planche inter-architecture" role="tabpanel" id="pan-architecture" aria-labelledby="ong-architecture" tabindex="0" hidden>
+<h3 data-i18n="prj03_architecture_baseline_titre">Baseline: a CNN trained from scratch</h3>
+<p data-i18n="prj03_architecture_baseline_texte">The CNN takes a 1 × 224 × 224 greyscale MRI and has 979,684 parameters. Five identical blocks (3 × 3 convolution without bias, BatchNorm, ReLU, 2 × 2 max-pooling) halve the size at each step, then a global pooling averages each map.</p>
+<div class="table-defil"><table>
+  <thead>
+    <tr><th data-i18n="prj03_architecture_tableau_bloc">Block</th><th data-i18n="prj03_architecture_tableau_operation">Operation</th><th data-i18n="prj03_architecture_tableau_sortie">Output</th></tr>
+  </thead>
+  <tbody>
+    <tr><td data-i18n="prj03_architecture_tableau_bloc1">Block 1</td><td>Conv 1 → 32, BatchNorm, ReLU, MaxPool 2</td><td>32 × 112 × 112</td></tr>
+    <tr><td data-i18n="prj03_architecture_tableau_bloc2">Block 2</td><td>Conv 32 → 64, BatchNorm, ReLU, MaxPool 2</td><td>64 × 56 × 56</td></tr>
+    <tr><td data-i18n="prj03_architecture_tableau_bloc3">Block 3</td><td>Conv 64 → 128, BatchNorm, ReLU, MaxPool 2</td><td>128 × 28 × 28</td></tr>
+    <tr><td data-i18n="prj03_architecture_tableau_bloc4">Block 4</td><td>Conv 128 → 256, BatchNorm, ReLU, MaxPool 2</td><td>256 × 14 × 14</td></tr>
+    <tr><td data-i18n="prj03_architecture_tableau_bloc5">Block 5</td><td>Conv 256 → 256, BatchNorm, ReLU, MaxPool 2</td><td>256 × 7 × 7</td></tr>
+    <tr><td>GAP</td><td>AdaptiveAvgPool2d(1), Flatten</td><td>256</td></tr>
+    <tr><td data-i18n="prj03_architecture_tableau_tete">Head</td><td>Dropout 0,5, Linear 256 → 4</td><td>4 logits</td></tr>
+  </tbody>
+</table></div>
+<p data-i18n="prj03_architecture_champ_receptif">The final receptive field is 94 × 94 pixels, about 42% of the image.</p>
+
+<div class="schema-defil">
+<svg class="schema-svg" viewBox="0 0 1090 640" role="img" aria-labelledby="sch-titre sch-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="sch-titre" data-i18n="prj03_architecture_schema_titre">Diagram of the two architectures: baseline CNN and resnet18</title>
+<desc id="sch-desc" data-i18n="prj03_architecture_schema_desc">First row: the baseline CNN. A 1 × 224 × 224 image goes through five convolutional blocks that halve the resolution at each step (32 × 112 × 112, 64 × 56 × 56, 128 × 28 × 28, 256 × 14 × 14, 256 × 7 × 7), then global pooling (256) and a linear layer to 4 logits. Second row: resnet18, from 3 × 224 × 224 to 512 × 7 × 7 through conv1 and layer1 to layer4, then avgpool and fc to 4 outputs, with a learning rate of 1e-5 for conv1 to layer2 and 1e-4 for layer3 to fc.</desc>
+<defs><marker id="sch-pointe" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" class="sch-pointe"/></marker><marker id="sch-pointe-d" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8z" class="sch-pointe"/></marker></defs>
+<rect class="sch-cadre" x="4" y="4" width="1082" height="632"/>
+<text x="24" y="34" class="s-titre" data-i18n="prj03_architecture_schema_titre_a">A · BASELINE CNN, TRAINED FROM SCRATCH · 979,684 parameters</text>
+<g class="fm"><polygon points="56,138 60,135.6 164,135.6 160,138"/><polygon points="160,138 164,135.6 164,239.6 160,242"/><rect x="56" y="138" width="104" height="104"/></g>
+<text x="110" y="278" class="s-dim" text-anchor="middle">1 × 224 × 224</text>
+<text x="110" y="114" class="s-nom" text-anchor="middle" data-i18n="prj03_architecture_schema_entree_cnn">Input</text>
+<g class="fm"><polygon points="222,148 232,142 316,142 306,148"/><polygon points="306,148 316,142 316,226 306,232"/><rect x="222" y="148" width="84" height="84"/></g>
+<text x="269" y="278" class="s-dim" text-anchor="middle">32 × 112 × 112</text>
+<text x="269" y="124" class="s-nom" text-anchor="middle" data-i18n="prj03_architecture_schema_bloc1">Block 1</text>
+<g class="fm"><polygon points="374,157 388,148.6 454,148.6 440,157"/><polygon points="440,157 454,148.6 454,214.6 440,223"/><rect x="374" y="157" width="66" height="66"/></g>
+<text x="414" y="278" class="s-dim" text-anchor="middle">64 × 56 × 56</text>
+<text x="414" y="133" class="s-nom" text-anchor="middle" data-i18n="prj03_architecture_schema_bloc2">Block 2</text>
+<g class="fm"><polygon points="512,164 532,152 584,152 564,164"/><polygon points="564,164 584,152 584,204 564,216"/><rect x="512" y="164" width="52" height="52"/></g>
+<text x="548" y="278" class="s-dim" text-anchor="middle">128 × 28 × 28</text>
+<text x="548" y="140" class="s-nom" text-anchor="middle" data-i18n="prj03_architecture_schema_bloc3">Block 3</text>
+<g class="fm"><polygon points="642,170 668,154.4 708,154.4 682,170"/><polygon points="682,170 708,154.4 708,194.4 682,210"/><rect x="642" y="170" width="40" height="40"/></g>
+<text x="675" y="278" class="s-dim" text-anchor="middle">256 × 14 × 14</text>
+<text x="675" y="146" class="s-nom" text-anchor="middle" data-i18n="prj03_architecture_schema_bloc4">Block 4</text>
+<g class="fm"><polygon points="766,174 792,158.4 824,158.4 798,174"/><polygon points="798,174 824,158.4 824,190.4 798,206"/><rect x="766" y="174" width="32" height="32"/></g>
+<text x="795" y="278" class="s-dim" text-anchor="middle">256 × 7 × 7</text>
+<text x="795" y="150" class="s-nom" text-anchor="middle" data-i18n="prj03_architecture_schema_bloc5">Block 5</text>
+<g class="sch-lien"><line x1="168" y1="190" x2="213" y2="190"/><path d="M220 190 l-8 -3.5 v7z"/></g>
+<text x="194" y="182" class="s-op" text-anchor="middle">÷ 2</text>
+<text x="194" y="206" class="s-op" text-anchor="middle">BN ReLU</text>
+<g class="sch-lien"><line x1="320" y1="190" x2="365" y2="190"/><path d="M372 190 l-8 -3.5 v7z"/></g>
+<text x="346" y="182" class="s-op" text-anchor="middle">÷ 2</text>
+<text x="346" y="206" class="s-op" text-anchor="middle">BN ReLU</text>
+<g class="sch-lien"><line x1="458" y1="190" x2="503" y2="190"/><path d="M510 190 l-8 -3.5 v7z"/></g>
+<text x="484" y="182" class="s-op" text-anchor="middle">÷ 2</text>
+<text x="484" y="206" class="s-op" text-anchor="middle">BN ReLU</text>
+<g class="sch-lien"><line x1="588" y1="190" x2="633" y2="190"/><path d="M640 190 l-8 -3.5 v7z"/></g>
+<text x="614" y="182" class="s-op" text-anchor="middle">÷ 2</text>
+<text x="614" y="206" class="s-op" text-anchor="middle">BN ReLU</text>
+<g class="sch-lien"><line x1="712" y1="190" x2="757" y2="190"/><path d="M764 190 l-8 -3.5 v7z"/></g>
+<text x="738" y="182" class="s-op" text-anchor="middle">÷ 2</text>
+<text x="738" y="206" class="s-op" text-anchor="middle">BN ReLU</text>
+<g class="sch-lien"><line x1="828" y1="190" x2="883" y2="190"/><path d="M890 190 l-8 -3.5 v7z"/></g>
+<text x="859" y="182" class="s-op" text-anchor="middle">GAP</text>
+<g class="fm fm-gap"><polygon points="894,155 900,151.4 910,151.4 904,155"/><polygon points="904,155 910,151.4 910,221.4 904,225"/><rect x="894" y="155" width="10" height="70"/></g>
+<text x="902" y="278" class="s-dim" text-anchor="middle">256</text>
+<text x="902" y="120" class="s-nom" text-anchor="middle">GAP</text>
+<g class="sch-lien"><line x1="914" y1="190" x2="1009" y2="190"/><path d="M1016 190 l-8 -3.5 v7z"/></g>
+<text x="968" y="170" class="s-op" text-anchor="middle">Dropout 0,5</text>
+<text x="968" y="182" class="s-op" text-anchor="middle">Linear</text>
+<text x="968" y="206" class="s-op" text-anchor="middle">256 → 4</text>
+<rect class="sch-sortie" x="1022" y="142" width="84" height="24"/>
+<text x="1064" y="158" class="s-op" text-anchor="middle">glioma</text>
+<rect class="sch-sortie" x="1022" y="174" width="84" height="24"/>
+<text x="1064" y="190" class="s-op" text-anchor="middle">meningioma</text>
+<rect class="sch-sortie" x="1022" y="206" width="84" height="24"/>
+<text x="1064" y="222" class="s-op" text-anchor="middle">notumor</text>
+<rect class="sch-sortie" x="1022" y="238" width="84" height="24"/>
+<text x="1064" y="254" class="s-op" text-anchor="middle">pituitary</text>
+<text x="1064" y="278" class="s-dim" text-anchor="middle">4 logits</text>
+<g class="sch-cote"><line x1="56" y1="104" x2="160" y2="104" marker-start="url(#sch-pointe-d)" marker-end="url(#sch-pointe)"/><line x1="56" y1="132" x2="56" y2="98"/><line x1="160" y1="132" x2="160" y2="98"/></g>
+<text x="108" y="98" class="s-cote" text-anchor="middle">224 px</text>
+<g class="sch-cote"><line x1="38" y1="138" x2="38" y2="242" marker-start="url(#sch-pointe-d)" marker-end="url(#sch-pointe)"/><line x1="52" y1="138" x2="34" y2="138"/><line x1="52" y1="242" x2="34" y2="242"/></g>
+<text x="30" y="194" class="s-cote" text-anchor="end">224</text>
+<g class="sch-cote"><line x1="766" y1="228" x2="798" y2="228" marker-start="url(#sch-pointe-d)" marker-end="url(#sch-pointe)"/><line x1="766" y1="210" x2="766" y2="234"/><line x1="798" y1="210" x2="798" y2="234"/></g>
+<text x="782" y="246" class="s-cote" text-anchor="middle">7 px</text>
+<text x="56" y="312" class="s-note" data-i18n="prj03_architecture_schema_note_bloc">Each block: 3 × 3 Conv without bias, BatchNorm, ReLU, 2 × 2 MaxPool (resolution ÷ 2).</text>
+<text x="56" y="330" class="s-note" data-i18n="prj03_architecture_schema_note_champ">Final receptive field: 94 × 94 pixels, about 42% of the image.</text>
+<line class="sch-sep" x1="24" y1="352" x2="1066" y2="352"/>
+<text x="24" y="384" class="s-titre" data-i18n="prj03_architecture_schema_titre_b">B · PRE-TRAINED RESNET18, FINE-TUNED WITH TWO LEARNING RATE GROUPS</text>
+<g class="fm"><polygon points="56,422 60,419.6 152,419.6 148,422"/><polygon points="148,422 152,419.6 152,511.6 148,514"/><rect x="56" y="422" width="92" height="92"/></g>
+<text x="104" y="402" class="s-nom" text-anchor="middle" data-i18n="prj03_architecture_schema_entree_resnet">Input</text>
+<text x="104" y="534" class="s-dim" text-anchor="middle">3 × 224 × 224</text>
+<g class="fm g-bas"><polygon points="210,433 222,425.8 292,425.8 280,433"/><polygon points="280,433 292,425.8 292,495.8 280,503"/><rect x="210" y="433" width="70" height="70"/></g>
+<text x="251" y="413" class="s-nom s-code" text-anchor="middle">conv1</text>
+<g class="fm g-bas"><polygon points="350,437 364,428.6 426,428.6 412,437"/><polygon points="412,437 426,428.6 426,490.6 412,499"/><rect x="350" y="437" width="62" height="62"/></g>
+<text x="388" y="417" class="s-nom s-code" text-anchor="middle">layer1</text>
+<g class="fm g-bas"><polygon points="484,442 502,431.2 554,431.2 536,442"/><polygon points="536,442 554,431.2 554,483.2 536,494"/><rect x="484" y="442" width="52" height="52"/></g>
+<text x="519" y="422" class="s-nom s-code" text-anchor="middle">layer2</text>
+<g class="fm g-haut"><polygon points="612,446 636,431.6 680,431.6 656,446"/><polygon points="656,446 680,431.6 680,475.6 656,490"/><rect x="612" y="446" width="44" height="44"/></g>
+<text x="646" y="426" class="s-nom s-code" text-anchor="middle">layer3</text>
+<g class="fm g-haut"><polygon points="738,450 770,430.8 806,430.8 774,450"/><polygon points="774,450 806,430.8 806,466.8 774,486"/><rect x="738" y="450" width="36" height="36"/></g>
+<text x="772" y="430" class="s-nom s-code" text-anchor="middle">layer4</text>
+<text x="772" y="534" class="s-dim" text-anchor="middle">512 × 7 × 7</text>
+<g class="sch-lien"><line x1="156" y1="468" x2="201" y2="468"/><path d="M208 468 l-8 -3.5 v7z"/></g>
+<g class="sch-lien"><line x1="296" y1="468" x2="341" y2="468"/><path d="M348 468 l-8 -3.5 v7z"/></g>
+<g class="sch-lien"><line x1="430" y1="468" x2="475" y2="468"/><path d="M482 468 l-8 -3.5 v7z"/></g>
+<g class="sch-lien"><line x1="558" y1="468" x2="603" y2="468"/><path d="M610 468 l-8 -3.5 v7z"/></g>
+<g class="sch-lien"><line x1="684" y1="468" x2="729" y2="468"/><path d="M736 468 l-8 -3.5 v7z"/></g>
+<g class="sch-lien"><line x1="810" y1="468" x2="865" y2="468"/><path d="M872 468 l-8 -3.5 v7z"/></g>
+<g class="fm fm-gap g-haut"><polygon points="876,436 882,432.4 892,432.4 886,436"/><polygon points="886,436 892,432.4 892,496.4 886,500"/><rect x="876" y="436" width="10" height="64"/></g>
+<text x="884" y="416" class="s-nom s-code" text-anchor="middle">avgpool</text>
+<text x="884" y="534" class="s-dim" text-anchor="middle">512</text>
+<g class="sch-lien"><line x1="896" y1="468" x2="975" y2="468"/><path d="M982 468 l-8 -3.5 v7z"/></g>
+<text x="941" y="460" class="s-op" text-anchor="middle">fc</text>
+<text x="941" y="484" class="s-op" text-anchor="middle">512 → 4</text>
+<rect class="sch-sortie g-haut" x="986" y="420" width="84" height="24"/>
+<text x="1028" y="436" class="s-op" text-anchor="middle">glioma</text>
+<rect class="sch-sortie g-haut" x="986" y="452" width="84" height="24"/>
+<text x="1028" y="468" class="s-op" text-anchor="middle">meningioma</text>
+<rect class="sch-sortie g-haut" x="986" y="484" width="84" height="24"/>
+<text x="1028" y="500" class="s-op" text-anchor="middle">notumor</text>
+<rect class="sch-sortie g-haut" x="986" y="516" width="84" height="24"/>
+<text x="1028" y="532" class="s-op" text-anchor="middle">pituitary</text>
+<text x="1028" y="534" class="s-dim" text-anchor="middle" data-i18n="prj03_architecture_schema_sorties">4 outputs</text>
+<g class="sch-groupe g-bas"><path d="M210 552 v8 h344 v-8"/></g><text x="382" y="578" class="s-groupe g-bas" text-anchor="middle">lr 1e-5</text><text x="382" y="594" class="s-op" text-anchor="middle" data-i18n="prj03_architecture_schema_groupe_bas">conv1 to layer2: edges and textures</text>
+<g class="sch-groupe g-haut"><path d="M612 552 v8 h458 v-8"/></g><text x="841" y="578" class="s-groupe g-haut" text-anchor="middle">lr 1e-4</text><text x="841" y="594" class="s-op" text-anchor="middle" data-i18n="prj03_architecture_schema_groupe_haut">layer3 to fc: shapes, 10 times higher</text>
+</svg>
+</div>
+<p class="nota" data-i18n="prj03_architecture_nota">NOTE: schematic diagram, block sizes not to scale.</p>
+
+<h3 data-i18n="prj03_architecture_resnet_titre">resnet18 and transfer learning</h3>
+<p data-i18n-html="prj03_architecture_resnet_texte">A resnet18 pre-trained on ImageNet already knows how to detect edges, textures and shapes. I replace its last layer with a <code>Linear(512, 4)</code> and adapt the rest to MRI in two phases.</p>
+<ul>
+  <li data-i18n-html="prj03_architecture_phase1"><strong>Phase 1, extraction</strong>: the whole network is frozen except the new head (2,052 trainable parameters). Only the final decision learns.</li>
+  <li data-i18n-html="prj03_architecture_phase2"><strong>Phase 2, fine-tuning</strong>: everything is unfrozen (about 11.2 million parameters), with a new AdamW optimiser with two learning rate groups.</li>
+</ul>
+<div class="table-defil"><table>
+  <thead>
+    <tr><th data-i18n="prj03_architecture_groupes_th_groupe">Group</th><th data-i18n="prj03_architecture_groupes_th_blocs">Blocks</th><th>lr</th><th data-i18n="prj03_architecture_groupes_th_raison">Reason</th></tr>
+  </thead>
+  <tbody>
+    <tr><td data-i18n="prj03_architecture_groupes_bas">Low</td><td><code>conv1</code>, <code>bn1</code>, <code>layer1</code>, <code>layer2</code></td><td>1e-5</td><td data-i18n="prj03_architecture_groupes_raison_bas">Edges and textures apply to any image: they are barely adjusted.</td></tr>
+    <tr><td data-i18n="prj03_architecture_groupes_haut">High</td><td><code>layer3</code>, <code>layer4</code>, <code>fc</code></td><td>1e-4</td><td data-i18n="prj03_architecture_groupes_raison_haut">ImageNet's complex shapes must reorganise for tumours: lr 10 times higher.</td></tr>
+  </tbody>
+</table></div>
+<p data-i18n="prj03_architecture_groupes_explication">A high lr everywhere would damage the base filters within the first epochs. A low lr everywhere would adapt the upper layers too slowly. I did not compare this version with a single lr.</p>
+      </section>
+      <section class="inter-feuille bloc-notes inter-entrainement" role="tabpanel" id="pan-entrainement" aria-labelledby="ong-entrainement" tabindex="0" hidden>
+<span class="scotch" aria-hidden="true"></span>
+<p class="ref-fiche" data-i18n="prj03_entrainement_ref">PRJ-03 · TRAINING</p>
+<h3 data-i18n="prj03_entrainement_protocole_titre">Protocol</h3>
+<p data-i18n="prj03_entrainement_protocole_texte">All choices (architecture, settings, threshold) are made on validation. The test folder is opened only once, at the end. Training runs on Kaggle (T4 GPU): my laptop has no NVIDIA GPU. Class-weighted loss (class weights 0.79 / 0.86 / 2.81 / 0.82 for glioma, meningioma, notumor, pituitary), batch size 32, fixed seed, AdamW with weight decay 0.01, early stopping on validation loss.</p>
+
+<h3 data-i18n="prj03_entrainement_runs_titre">The three selected runs (validation)</h3>
+<div class="table-defil"><table>
+  <thead>
+    <tr><th data-i18n="prj03_entrainement_runs_th_run">Run</th><th data-i18n="prj03_entrainement_runs_th_reglages">Settings</th><th data-i18n="prj03_entrainement_runs_th_macro_f1">Val macro-F1</th><th data-i18n="prj03_entrainement_runs_th_accuracy">Val accuracy</th><th data-i18n="prj03_entrainement_runs_th_rappel">Lowest recall</th></tr>
+  </thead>
+  <tbody>
+    <tr><td data-i18n="prj03_entrainement_runs_baseline_nom">Baseline CNN, 50 epochs</td><td data-i18n="prj03_entrainement_runs_baseline_reglages">AdamW lr 1e-3, cosine, dropout 0.5, BatchNorm</td><td>0,950</td><td>95,3 %</td><td data-i18n="prj03_entrainement_runs_baseline_rappel">0.916 (meningioma)</td></tr>
+    <tr><td data-i18n="prj03_entrainement_runs_phase1_nom">resnet18, phase 1</td><td data-i18n="prj03_entrainement_runs_phase1_reglages">Head only, AdamW lr 1e-3, 8 epochs</td><td>0,832</td><td>83,2 %</td><td data-i18n="prj03_entrainement_runs_phase1_rappel">0.660 (meningioma)</td></tr>
+    <tr><td data-i18n="prj03_entrainement_runs_finetune_nom">resnet18, fine-tuning</td><td data-i18n="prj03_entrainement_runs_finetune_reglages">All unfrozen, lr 1e-5 (conv1 to layer2) and 1e-4 (layer3 to fc), cosine 25 epochs, patience 8</td><td>0,988</td><td>98,8 %</td><td data-i18n="prj03_entrainement_runs_finetune_rappel">0.974 (meningioma)</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li data-i18n-html="prj03_entrainement_baseline_detail"><strong>Baseline</strong>: plateau from epoch 40, best epoch 49, training and validation loss close (0.12 and 0.13): no overfitting, but the CNN has reached its limit. 31 errors out of 656 images.</li>
+  <li data-i18n-html="prj03_entrainement_phase1_detail"><strong>Phase 1</strong>: below the baseline, as expected. The ImageNet filters are not yet adapted to MRI. Meningioma recall collapses to 0.660, while <code>notumor</code> already reaches 1.000 with frozen filters, which points towards the source bias.</li>
+  <li data-i18n-html="prj03_entrainement_finetuning_detail"><strong>Fine-tuning</strong>: stopped at epoch 22, best epoch 14, about 18 s per epoch on a T4. 8 errors out of 656 instead of 31. The model memorises the train set (loss 0.006 against 0.041 on validation): early stopping kept epoch 14 before validation degraded.</li>
+</ul>
+<p data-i18n-html="prj03_entrainement_conclusion">Fine-tuning gains 3.8 points of macro-F1 over the baseline. A <code>notumor</code> recall of 1.000 on validation was both excellent and suspect: the test settled it (see Results).</p>
+<figure><img src="img/prj-03/courbes_resnet18_en.webp" alt="Two charts: on the left the training and validation loss, on the right the validation macro-F1, for phase 1 (8 epochs) then fine-tuning (22 epochs), with the best epoch of each phase marked." width="1600" height="553" loading="lazy" data-i18n-src="prj03_entrainement_figure_src" data-i18n-attr="alt:prj03_entrainement_figure_alt"><figcaption data-i18n="prj03_entrainement_figure_legende">Curves for phase 1 then resnet18 fine-tuning, rebuilt from the training log. The baseline curves (trained on Kaggle) were not kept.</figcaption></figure>
+      </section>
+      <section class="inter-feuille bloc-notes inter-resultats" role="tabpanel" id="pan-resultats" aria-labelledby="ong-resultats" tabindex="0" hidden>
+<span class="scotch" aria-hidden="true"></span>
+<p class="ref-fiche" data-i18n="prj03_resultats_ref">PRJ-03 · RESULTS</p>
+<aside class="limite-connue">
+  <p class="limite-titre" data-i18n="prj03_resultats_limite_titre">KNOWN LIMITATION</p>
+  <p data-i18n-html="prj03_resultats_limite_1"><strong>The model classifies 72 test tumours as healthy</strong> (42 gliomas and 30 meningiomas), i.e. 6.2% of tumours. This is the most serious error in a medical context. Almost the entire drop from validation (0.988) to test (0.923) comes from this single confusion.</p>
+  <p data-i18n-html="prj03_resultats_limite_2"><strong>It is confidently wrong</strong>: 34 of these 72 missed tumours have a confidence of at least 94%, so they escape the doubt threshold. The calibration error reaches 0.044 on the test set against 0.003 on validation.</p>
+  <p data-i18n-html="prj03_resultats_limite_3"><strong>Probable cause: the source bias</strong> spotted during exploration. <code>notumor</code> comes from a different source (smaller images, different rendering): the model partly learned to recognise the source rather than the absence of a tumour. This hypothesis is consistent with the decision tree on size (0.944), but I have not verified it on the 72 cases (original sizes, Grad-CAM).</p>
+  <p data-i18n-html="prj03_resultats_limite_4"><strong>Why validation did not see it</strong>: it is drawn from the same folder as train and shares its characteristics. The original test folder does not follow the same distribution. A very high validation score on a class known to be biased is a warning sign, not a success.</p>
+  <p data-i18n-html="prj03_resultats_limite_5"><strong>Deliberate choice</strong>: I document this limitation rather than fix it. Tweaking the model after seeing the test set would amount to tuning it on the test set.</p>
+</aside>
+<h3 data-i18n="prj03_resultats_evaluation_titre">Final evaluation, once only</h3>
+<p data-i18n-html="prj03_resultats_evaluation_texte">The delivered model is <code>resnet18_ft</code>, evaluated only once on the 1,384 test images, with the settings frozen (T = 1.245, threshold 0.94). These figures are its official result, reported as they are, even though they are below validation.</p>
+
+<div class="table-defil"><table>
+  <thead>
+    <tr><th data-i18n="prj03_resultats_th_metrique">Metric</th><th data-i18n="prj03_resultats_th_test">Test (1,384 images)</th><th data-i18n="prj03_resultats_th_validation">Validation (656 images)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td data-i18n="prj03_resultats_tableau_accuracy">Accuracy</td><td>0,930</td><td>0,988</td></tr>
+    <tr><td data-i18n="prj03_resultats_tableau_macro_f1">Macro-F1</td><td>0,923</td><td>0,988</td></tr>
+    <tr><td data-i18n="prj03_resultats_tableau_rappel_glioma">glioma recall</td><td>0,858</td><td>0,995</td></tr>
+    <tr><td data-i18n="prj03_resultats_tableau_rappel_meningioma">meningioma recall</td><td>0,890</td><td>0,974</td></tr>
+    <tr><td data-i18n="prj03_resultats_tableau_rappel_notumor">notumor recall</td><td>1,000</td><td>1,000</td></tr>
+    <tr><td data-i18n="prj03_resultats_tableau_rappel_pituitary">pituitary recall</td><td>0,998</td><td>0,990</td></tr>
+    <tr><td data-i18n="prj03_resultats_tableau_precision_notumor">notumor precision</td><td>0,756</td><td>0,983</td></tr>
+    <tr><td data-i18n="prj03_resultats_tableau_sensibilite">Sensitivity (tumour)</td><td>0,938</td><td>0,998</td></tr>
+    <tr><td data-i18n="prj03_resultats_tableau_specificite">Specificity</td><td>1,000</td><td>1,000</td></tr>
+    <tr><td data-i18n="prj03_resultats_tableau_ece">ECE (after T = 1.245)</td><td>0,044</td><td>0,003</td></tr>
+  </tbody>
+</table></div>
+
+<h3 data-i18n="prj03_resultats_matrice_titre">Test confusion matrix</h3>
+<figure><img src="img/prj-03/confusion_test_resnet18_finetune_en.webp" alt="4 × 4 confusion matrix of the fine-tuned resnet18 model on the test set, classes glioma, meningioma, notumor and pituitary." width="1600" height="675" loading="lazy" data-i18n-src="prj03_resultats_matrice_src" data-i18n-attr="alt:prj03_resultats_matrice_alt"><figcaption data-i18n="prj03_resultats_matrice_legende">Confusion matrix on the test set (1,384 images, 97 errors).</figcaption></figure>
+
+<h3 data-i18n="prj03_resultats_intervalles_titre">Confidence intervals and binary reading</h3>
+<p data-i18n="prj03_resultats_intervalles_intro">95% bootstrap intervals (1,000 resamples):</p>
+<ul>
+  <li data-i18n="prj03_resultats_ic_accuracy">accuracy: [0.916, 0.942]</li>
+  <li data-i18n="prj03_resultats_ic_macro_f1">macro-F1: [0.908, 0.937]</li>
+  <li data-i18n="prj03_resultats_ic_sensibilite">sensitivity: [0.924, 0.951]</li>
+  <li data-i18n="prj03_resultats_ic_specificite">specificity: [1.000, 1.000]</li>
+</ul>
+<p data-i18n="prj03_resultats_binaire_texte">In a binary “tumour or no tumour” reading, sensitivity is 0.938 (1,089 tumours detected out of 1,161, 72 missed) and specificity is 1.000 (223 healthy images out of 223 correctly classified, no false positives). On validation, only one tumour out of 597 was missed.</p>
+      </section>
+      <section class="inter-feuille bloc-notes inter-interpretabilite" role="tabpanel" id="pan-interpretabilite" aria-labelledby="ong-interpretabilite" tabindex="0" hidden>
+<span class="scotch" aria-hidden="true"></span>
+<p class="ref-fiche" data-i18n="prj03_interpretabilite_ref">PRJ-03 · INTERPRETABILITY</p>
+<h3 data-i18n="prj03_interpretabilite_titre">Where does the model look?</h3>
+<p data-i18n-html="prj03_interpretabilite_gradcam_texte">Grad-CAM weights the activation maps of the last convolutional layer (<code>layer4</code>, 512 maps of 7 × 7) by the gradient of the predicted class score. Hot areas are those that pushed this score up. For a tumour, the map should fall on the tumour, not on the skull, a text or a border. For <code>notumor</code>, it should be spread over the brain and not on the edges or the padding: otherwise, it is the source bias.</p>
+<figure><img src="img/prj-03/gradcam_correctes_en.webp" alt="Grid of correctly classified validation MRI, each shown with its overlaid Grad-CAM heatmap." width="1600" height="836" loading="lazy" data-i18n-src="prj03_interpretabilite_correctes_src" data-i18n-attr="alt:prj03_interpretabilite_correctes_alt"><figcaption data-i18n="prj03_interpretabilite_correctes_legende">Grad-CAM on correctly classified validation images.</figcaption></figure>
+<figure><img src="img/prj-03/gradcam_erreurs_en.webp" alt="Misclassified validation MRI with two Grad-CAM maps each, for the true class and for the predicted class." width="1465" height="4065" loading="lazy" class="fig-haute" data-i18n-src="prj03_interpretabilite_erreurs_src" data-i18n-attr="alt:prj03_interpretabilite_erreurs_alt"><figcaption data-i18n="prj03_interpretabilite_erreurs_legende">Grad-CAM on validation errors: true class and predicted class.</figcaption></figure>
+<figure><img src="img/prj-03/erreurs_resnet18_ft_en.webp" alt="The 8 misclassified validation images, each titled with its true class, predicted class and confidence." width="1600" height="936" loading="lazy" data-i18n-src="prj03_interpretabilite_erreurs8_src" data-i18n-attr="alt:prj03_interpretabilite_erreurs8_alt"><figcaption data-i18n="prj03_interpretabilite_erreurs8_legende">The 8 validation errors, with the model's confidence.</figcaption></figure>
+<p data-i18n="prj03_interpretabilite_cartes_limite">These maps are computed on validation. I did not apply Grad-CAM to the 72 missed tumours of the test set: the source hypothesis therefore remains unverified.</p>
+
+<h3 data-i18n="prj03_interpretabilite_calibration_titre">Calibration</h3>
+<p data-i18n="prj03_interpretabilite_calibration_texte">A well-calibrated model that reports 90% confidence is right 90% of the time. Temperature scaling divides the logits by a temperature T, tuned on validation: T = 1.245, which indicates slight overconfidence. Predictions do not change, only the confidences do. On validation, the expected calibration error (ECE) goes from 0.0035 to 0.0030: the model was already well calibrated. On the test set, the ECE rises to 0.044.</p>
+<figure><img src="img/prj-03/calibration_resnet18_ft_en.webp" alt="Reliability diagram of the fine-tuned resnet18 model: accuracy per confidence bin, compared with the ideal diagonal." width="1600" height="666" loading="lazy" data-i18n-src="prj03_interpretabilite_calibration_src" data-i18n-attr="alt:prj03_interpretabilite_calibration_alt"><figcaption data-i18n="prj03_interpretabilite_calibration_legende">Reliability diagram (confidence versus accuracy).</figcaption></figure>
+<p data-i18n="prj03_interpretabilite_calibration_validation">On validation, almost all images fall in the last confidence bin: the diagram is not very informative. On the test set, the calibration tuned on validation no longer holds.</p>
+
+<h3 data-i18n="prj03_interpretabilite_seuil_titre">Doubt threshold: “human review required”</h3>
+<p data-i18n="prj03_interpretabilite_seuil_texte">Below a calibrated confidence threshold of 0.94, the model does not decide and refers the case to a human. This threshold, chosen on validation, is the point where accuracy on covered cases is highest; beyond it, coverage drops with nothing gained.</p>
+<figure><img src="img/prj-03/seuil_doute_resnet18_ft_en.webp" alt="Curves of accuracy on covered cases and of coverage as a function of the confidence threshold, with the selected 0.94 threshold." width="1184" height="660" loading="lazy" data-i18n-src="prj03_interpretabilite_seuil_src" data-i18n-attr="alt:prj03_interpretabilite_seuil_alt"><figcaption data-i18n="prj03_interpretabilite_seuil_legende">Covered accuracy and coverage by confidence threshold.</figcaption></figure>
+<ul>
+  <li data-i18n-html="prj03_interpretabilite_seuil_validation"><strong>Validation</strong>: 33 cases out of 656 referred to a human (5.0%), accuracy of 0.998 on covered cases, 7 out of 8 errors intercepted.</li>
+  <li data-i18n-html="prj03_interpretabilite_seuil_test"><strong>Test</strong>: 126 cases referred (9.1%), accuracy of 0.966 on covered cases, 54 out of 97 errors intercepted and 38 of the 72 missed tumours.</li>
+</ul>
+<p data-i18n="prj03_interpretabilite_seuil_reste">That leaves 34 tumours classified as healthy without an alert (2.9% of test tumours). A threshold tuned on a validation set with the same distribution as train does not protect against a change of source.</p>
+      </section>
+      <section class="inter-feuille planche inter-demo" role="tabpanel" id="pan-demo" aria-labelledby="ong-demo" tabindex="0" hidden>
+<p class="bandeau-demo" data-i18n="prj03_demo_bandeau">Educational demo, not a medical device. Your image never leaves your browser.</p>
+<p class="surtitre" data-i18n="prj03_demo_planche_surtitre">PL-03 · DEMONSTRATION</p>
+<h3 data-i18n="prj03_demo_titre">Classify an MRI in your browser</h3>
+<p data-i18n="prj03_demo_intro">Drop a brain MRI slice, or choose an example from the gallery. The fine-tuned resnet18 model, exported to ONNX format, runs in your browser and proposes one of the four classes (glioma, meningioma, notumor, pituitary) with its probabilities. Below the confidence threshold of 0.94, the page displays “human review required”.</p>
+<div id="demo-irm" class="demo-irm">
+  <p class="legende" data-i18n="prj03_demo_etape1">1 · CHOOSE AN IMAGE</p>
+  <ul id="demo-galerie" class="demo-galerie" aria-label="Gallery examples" data-i18n-attr="aria-label:prj03_demo_galerie_aria"><li class="demo-galerie-vide" data-i18n="prj03_demo_galerie_attente">The gallery loads when this tab is opened.</li></ul>
+  <div id="demo-depot" class="demo-depot">
+    <p data-i18n="prj03_demo_depot_texte">Drop a PNG or JPEG image here, or</p>
+    <button type="button" id="demo-bouton-fichier" class="tampon"><span data-i18n="prj03_demo_bouton_fichier">Choose a file</span></button>
+    <input id="demo-fichier" class="demo-fichier-cache" type="file" accept="image/png,image/jpeg" tabindex="-1" aria-hidden="true">
+  </div>
+  <div id="demo-etat" class="demo-etat" role="status" aria-live="polite" hidden></div>
+  <div id="demo-resultat" class="demo-resultat" hidden>
+    <div class="demo-vue">
+      <p class="legende" data-i18n="prj03_demo_etape2">2 · PREPROCESSED MRI · 224 × 224</p>
+      <div class="demo-toile">
+        <canvas id="demo-canvas-irm" width="224" height="224" role="img" aria-label="Preprocessed greyscale MRI" data-i18n-attr="aria-label:prj03_demo_canvas_irm_aria"></canvas>
+        <canvas id="demo-canvas-cam" width="224" height="224" aria-hidden="true"></canvas>
+      </div>
+      <div class="demo-reglages">
+        <label class="demo-reglage"><input type="checkbox" id="demo-cam-actif" checked> <span data-i18n="prj03_demo_cam_actif">Activation map (CAM)</span></label>
+        <label class="demo-reglage"><span data-i18n="prj03_demo_opacite">Opacity</span> <input type="range" id="demo-cam-opacite" min="0" max="100" value="55"></label>
+        <label class="demo-reglage"><span data-i18n="prj03_demo_classe_expliquee">Explained class</span> <select id="demo-cam-classe"></select></label>
+      </div>
+    </div>
+    <div class="demo-diag">
+      <p class="legende" data-i18n="prj03_demo_etape3">3 · RESULT</p>
+      <p class="demo-classe"><span id="demo-classe-nom"></span> <span id="demo-confiance"></span></p>
+      <span id="demo-tampon" class="tampon-dossier tampon-avis" hidden><span data-i18n="prj03_demo_tampon_avis">HUMAN REVIEW REQUIRED</span></span>
+      <div id="demo-barres" class="demo-barres" role="group" aria-label="Calibrated probabilities per class" data-i18n-attr="aria-label:prj03_demo_barres_aria"></div>
+      <div id="demo-note" class="demo-note"></div>
+    </div>
+  </div>
+</div>
+<div class="demo-rappel">
+<p data-i18n="prj03_demo_rappel_1">On the official test set, this model classifies 72 of 1,161 tumours as healthy, often with high confidence.</p>
+<p data-i18n-html="prj03_demo_rappel_2">A “no tumour” answer therefore proves nothing: see the <a href="#prj-03/resultats" data-intercalaire-lien="resultats">Results tab</a>.</p>
+</div>
+<p class="demo-attribution" data-i18n-html="prj03_demo_attribution">Dataset: Brain Tumor MRI Dataset, Masoud Nickparvar, Kaggle, CC BY 4.0 licence (<a href="https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset" rel="noopener">link</a>). Aggregates figshare, SARTAJ and Br35H. Images cropped and resized (224 x 224, grey).</p>
+      </section>
+      <section class="inter-feuille bloc-notes inter-journal" role="tabpanel" id="pan-journal" aria-labelledby="ong-journal" tabindex="0" hidden>
+<span class="scotch" aria-hidden="true"></span>
+<p class="ref-fiche" data-i18n="prj03_journal_ref">PRJ-03 · LOG</p>
+<ol class="journal">
+  <li class="journal-entree" id="d-01" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-09" data-i18n="prj03_journal_d01_date">09 Dec</time><span>D-01</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d01_titre">Convert everything to greyscale</strong></p>
+      <p data-i18n-html="prj03_journal_d01_decision"><span class="journal-lib">Decision:</span> all images are converted to greyscale (<code>convert("L")</code>) on opening. The grey channel will be repeated 3 times for the pre-trained models.</p>
+      <p data-i18n-html="prj03_journal_d01_pourquoi"><span class="journal-lib">Why:</span> the dataset mixes L, RGB and P modes, and an MRI is black and white: RGB only triples the size of the data. The conversion also applies the palette of P images.</p>
+    </div>
+  </li>
+  <li class="journal-entree" id="d-02" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-09" data-i18n="prj03_journal_d02_date">09 Dec</time><span>D-02</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d02_titre">224 × 224 input, cropping then padding</strong></p>
+      <p data-i18n-html="prj03_journal_d02_decision"><span class="journal-lib">Decision:</span> crop the black borders, then pad to a square with black (no distortion) before resizing to 224 × 224. Sizes 320, 384 and 512 will be tested in step 6.</p>
+      <p data-i18n-html="prj03_journal_d02_pourquoi"><span class="journal-lib">Why:</span> 224 is the training size of ImageNet models. At 512, each epoch would be about 5 times slower and the memory of the GTX 1060 (6 GB) would limit the batch to 8 or 16.</p>
+      <p data-i18n-html="prj03_journal_d02_effet"><span class="journal-lib">Effect:</span> 78% of images were already square, 22% were padded.</p>
+    </div>
+  </li>
+  <li class="journal-entree" id="d-03" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-09" data-i18n="prj03_journal_d03_date">09 Dec</time><span>D-03</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d03_titre">Remove exact duplicates before the split</strong></p>
+      <p data-i18n-html="prj03_journal_d03_decision"><span class="journal-lib">Decision:</span> exact copies (md5 hash) are flagged <code>doublon</code>: only one image kept per group. The train / validation split comes afterwards.</p>
+      <p data-i18n-html="prj03_journal_d03_pourquoi"><span class="journal-lib">Why:</span> if copies fell in both train and validation, the model would be evaluated on images it has already seen, and an over-optimistic validation would distort every choice.</p>
+      <p data-i18n-html="prj03_journal_d03_effet"><span class="journal-lib">Effect:</span> 187 surplus copies removed, no duplicates between Training and Testing.</p>
+    </div>
+  </li>
+  <li class="journal-entree" id="d-04" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-09" data-i18n="prj03_journal_d04_date">09 Dec</time><span>D-04</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d04_titre">Source bias</strong></p>
+      <p data-i18n-html="prj03_journal_d04_decision"><span class="journal-lib">Decision:</span> same cropping, padding and resizing for all classes; on train, resolution randomly degraded (downscaling then upscaling, slight blur). Grad-CAM on <code>notumor</code> in step 7, limitation to be reported in the model card.</p>
+      <p data-i18n-html="prj03_journal_d04_pourquoi"><span class="journal-lib">Why:</span> the <code>notumor</code> class comes from a different source than the tumours: the model could recognise the source (size, sharpness, padding bands) rather than the absence of a tumour.</p>
+      <p data-i18n-html="prj03_journal_d04_effet"><span class="journal-lib">Effect:</span> median size 230 × 244 for <code>notumor</code> against 512 × 512 for the 3 tumour classes.</p>
+    </div>
+    <div class="journal-notes"><p class="journal-note journal-surveiller"><span data-i18n="prj03_journal_d04_surveiller">to monitor</span><svg class="journal-fleche" viewBox="0 0 60 40" width="60" height="40" aria-hidden="true" focusable="false"><path d="M54 4 C34 0 14 8 9 31" fill="none" stroke="#c8281e" stroke-width="2.2" stroke-linecap="round"/><path d="M9 31 L3 21 M9 31 L18 25" fill="none" stroke="#c8281e" stroke-width="2.2" stroke-linecap="round"/></svg></p><p class="journal-note journal-note-tampon"><span class="journal-tampon journal-tampon-confirme" data-i18n="prj03_journal_d04_confirme">CONFIRMED ON TEST · 11 Dec</span></p></div>
+  </li>
+  <li class="journal-entree" id="d-05" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-09" data-i18n="prj03_journal_d05_date">09 Dec</time><span>D-05</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d05_titre">Remove near-duplicates</strong></p>
+      <p data-i18n-html="prj03_journal_d05_decision"><span class="journal-lib">Decision:</span> groups found by phash (distance ≤ 4) then correlation of 64 × 64 images; only one image kept per group (test side if the group touches it). Groups with contradictory labels are removed entirely.</p>
+      <p data-i18n-html="prj03_journal_d05_pourquoi"><span class="journal-lib">Why:</span> these are augmented variants of the same MRI, some straddling Training and Testing: keeping them would count the same MRI up to 28 times and distort the test.</p>
+      <p data-i18n-html="prj03_journal_d05_effet"><span class="journal-lib">Effect:</span> 1,441 images removed, of which 1,187 <code>notumor</code> (65.9% of the class); 2 fewer gliomas in the test set (1,386 → 1,384).</p>
+    </div>
+  </li>
+  <li class="journal-entree" id="d-06" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-09" data-i18n="prj03_journal_d06_date">09 Dec</time><span>D-06</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d06_titre">Final split and class weights</strong></p>
+      <p data-i18n-html="prj03_journal_d06_decision"><span class="journal-lib">Decision:</span> validation = 15% of the cleaned Training set (stratified, seed 0), loss weighted by w_k = N / (K · n_k), macro-F1 as the main metric.</p>
+      <p data-i18n-html="prj03_journal_d06_pourquoi"><span class="journal-lib">Why:</span> <code>notumor</code> now makes up only 8.9% of train against 16.1% of test: test accuracy is not comparable with validation accuracy.</p>
+      <p data-i18n-html="prj03_journal_d06_effet"><span class="journal-lib">Effect:</span> train 3,717, val 656, test 1,384; weights 0.79 / 0.86 / 2.81 / 0.82 (glioma, meningioma, <code>notumor</code>, pituitary).</p>
+    </div>
+  </li>
+  <li class="journal-entree" id="d-07" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-10" data-i18n="prj03_journal_d07_date">10 Dec</time><span>D-07</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d07_titre">Train on Kaggle (T4 GPU)</strong></p>
+      <p data-i18n-html="prj03_journal_d07_decision"><span class="journal-lib">Decision:</span> training on Kaggle, with the three notebooks run in a single session.</p>
+      <p data-i18n-html="prj03_journal_d07_pourquoi"><span class="journal-lib">Why:</span> the laptop has no NVIDIA GPU. Each Kaggle notebook has its own workspace: analysis, pipeline and training must share manifests and preprocessed images.</p>
+      <p data-i18n-html="prj03_journal_d07_effet"><span class="journal-lib">Effect:</span> about 18 s per epoch in fine-tuning.</p>
+    </div>
+  </li>
+  <li class="journal-entree" id="d-08" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-10" data-i18n="prj03_journal_d08_date">10 Dec</time><span>D-08</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d08_titre">Baseline: a CNN from scratch</strong></p>
+      <p data-i18n-html="prj03_journal_d08_decision"><span class="journal-lib">Decision:</span> 5-block CNN (32-64-128-256-256), AdamW, cosine schedule, weighted loss. The 50-epoch run is kept as the reference.</p>
+      <p data-i18n-html="prj03_journal_d08_pourquoi"><span class="journal-lib">Why:</span> at 30 epochs the val loss was still falling; at 50, plateau from epoch 40 without overfitting: this CNN has reached its limit, the next lever is transfer learning.</p>
+      <p data-i18n-html="prj03_journal_d08_effet"><span class="journal-lib">Effect:</span> val macro-F1 0.937 (30 epochs) → 0.950 (50); 31 errors out of 656, including meningioma → pituitary 10 and 5 tumours predicted <code>notumor</code>.</p>
+    </div>
+  </li>
+  <li class="journal-entree" id="d-09" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-11" data-i18n="prj03_journal_d09_date">11 Dec</time><span>D-09</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d09_titre">resnet18 in two phases</strong></p>
+      <p data-i18n-html="prj03_journal_d09_decision"><span class="journal-lib">Decision:</span> resnet18 ImageNet: phase 1 head only (8 epochs), then phase 2 fully unfrozen with two learning rates (1e-5 for conv1 to layer2, 1e-4 for layer3 to fc). resnet18_ft becomes the reference model.</p>
+      <p data-i18n-html="prj03_journal_d09_pourquoi"><span class="journal-lib">Why:</span> lower layers serve any image, upper ones must reorganise; phase 1 alone stays below the baseline (meningioma 0.660).</p>
+      <p data-i18n-html="prj03_journal_d09_effet"><span class="journal-lib">Effect:</span> val macro-F1 0.832 → 0.988 (baseline: 0.950); 8 errors out of 656 instead of 31.</p>
+    </div>
+  </li>
+  <li class="journal-entree" id="d-10" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-11" data-i18n="prj03_journal_d10_date">11 Dec</time><span>D-10</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d10_titre">Calibration and doubt threshold</strong></p>
+      <p data-i18n-html="prj03_journal_d10_decision"><span class="journal-lib">Decision:</span> temperature scaling T = 1.245 and doubt threshold 0.94, frozen on validation for step 8.</p>
+      <p data-i18n-html="prj03_journal_d10_pourquoi"><span class="journal-lib">Why:</span> 0.94 is the point where covered accuracy peaks; beyond it, coverage drops with nothing gained. Figures measured on val, to be confirmed on test.</p>
+      <p data-i18n-html="prj03_journal_d10_effet"><span class="journal-lib">Effect:</span> ECE 0.0035 → 0.0030; 33 cases out of 656 referred to a human (5.0%), 7 out of 8 errors intercepted.</p>
+    </div>
+  </li>
+  <li class="journal-entree" id="d-11" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-11" data-i18n="prj03_journal_d11_date">11 Dec</time><span>D-11</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d11_titre">Final evaluation on the test set</strong></p>
+      <p data-i18n-html="prj03_journal_d11_decision"><span class="journal-lib">Decision:</span> single evaluation of resnet18_ft on the 1,384 test images, results reported as they are (this is the official result).</p>
+      <p data-i18n-html="prj03_journal_d11_pourquoi"><span class="journal-lib">Why:</span> validation, drawn from the Training folder, did not see the tumour → <code>notumor</code> confusion coming. Main hypothesis: the source shortcut from step 1 <a class="journal-renvoi" href="#d-04">see D-04</a>.</p>
+      <p data-i18n-html="prj03_journal_d11_effet"><span class="journal-lib">Effect:</span> val macro-F1 0.988 → test 0.923; test: 72 tumours → <code>notumor</code>. At threshold 0.94, 38 of 72 tumours intercepted.</p>
+    </div>
+  </li>
+  <li class="journal-entree" id="d-12" tabindex="-1">
+    <p class="journal-marge"><time datetime="2026-12-11" data-i18n="prj03_journal_d12_date">11 Dec</time><span>D-12</span></p>
+    <div class="journal-corps">
+      <p class="journal-titre"><strong data-i18n="prj03_journal_d12_titre">Document the limitation, no v2</strong></p>
+      <p data-i18n-html="prj03_journal_d12_decision"><span class="journal-lib">Decision:</span> document the limitation rather than fix it; resnet18_ft is the delivered model, with its test results.</p>
+      <p data-i18n-html="prj03_journal_d12_pourquoi"><span class="journal-lib">Why:</span> fixing after seeing the test set would amount to tuning the model on the test set. The limitation shows the method: bias spotted in step 1, confirmed on test.</p>
+      <p data-i18n-html="prj03_journal_d12_effet"><span class="journal-lib">Effect:</span> resnet18_ft delivered as ONNX fp16 (22.4 MB).</p>
+    </div>
+    <div class="journal-notes"><p class="journal-note journal-note-tampon journal-note-final"><span class="journal-tampon journal-tampon-final" data-i18n="prj03_journal_d12_tampon_final">FINAL DECISION</span></p></div>
+  </li>
+</ol>
+      </section>
+      </div>
+      </div>
     </article>
   </div>
 </div>
@@ -276,6 +759,9 @@
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.min.js"></script>
 <script src="js/pretraitement.js"></script>
 <script src="js/mnist.js"></script>
+<script src="js/pretraitement_irm.js"></script>
+<script src="js/irm.js"></script>
+<script src="js/demo_irm.js"></script>
 <script src="js/bureau.js"></script>
 </body>
 </html>
