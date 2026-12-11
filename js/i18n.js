@@ -18,6 +18,8 @@
 
   /* dossier des dictionnaires : relatif à ce script (js/i18n.js → i18n/), donc valable aussi depuis tests/ */
   var script = doc.currentScript;
+  /* même numéro de version que le script (js/i18n.js?v=...), pour que les dictionnaires ne restent pas en cache */
+  var VERSION = script && script.src.indexOf('?v=') > -1 ? script.src.slice(script.src.indexOf('?v=')) : '';
   var DOSSIER = script && script.src ? new URL('../i18n/', script.src).href : 'i18n/';
 
   var dictionnaires = {};
@@ -44,7 +46,7 @@
   function charger(langue) {
     if (dictionnaires[langue]) return Promise.resolve(dictionnaires[langue]);
     if (!chargements[langue]) {
-      chargements[langue] = fetch(DOSSIER + langue + '.json').then(function (r) {
+      chargements[langue] = fetch(DOSSIER + langue + '.json' + VERSION).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       }).then(function (d) {
